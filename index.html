@@ -3175,6 +3175,8 @@ const UI_TXT={
   'enc.encGive':'雪中送炭',
   'enc.encGive.2':'路遇急難，贈銀 {a}救急，好感提升。',
   /* —— 20_sheets.js〔enemy〕 —— */
+  'intro.headOut':'身為家主，忙著打理一族的事，辭去介紹人。',
+  'intro.headSend':'經{a}引薦，答應當你的介紹人。',
   'enemy.introResign':'與你反目，辭去介紹人。',
   'enemy.enemyTick':'多年過去，對你的怨氣漸漸淡了。',
   /* —— 21_trade.js〔smuggle〕 —— */
@@ -3604,6 +3606,7 @@ const UI_TXT={
   'nat.put':'倉裡有貨，趕快上架。',
   'nat.show':'先擺上架，讓客人看眼熟。',
   'nat.buy':'你手上沒有這樣貨。',
+  'nat.full':'倉裡有貨，可是架位滿了，先下架一樣。',
   'nat.pt.tip':'·有人打聽',
   'nat.pt.hot':'·正熱',
   'nat.sell.t':'🧳 旅商上門',
@@ -3639,6 +3642,14 @@ const UI_TXT={
   'xm.log.fam':'提到聽說家主喜歡{g}。',
   'role.famHead':'{f}家主',
   'xm.prefL':'家主的喜好：{a}',
+  'btn.xmTo':'🎁 送樣品',
+  'xm.to.t':'🎁 送樣品給{a}',
+  'xm.to.none':'手上沒有外族的成品。',
+  'xm.to.far.head':'還不熟，先跟這一家做幾筆生意。',
+  'xm.to.far.oiran':'交情還不夠，她不肯收。',
+  'xm.to.far.shop':'交情還不夠，他不肯試。',
+  'xm.to.who':'<div class="tiny" style="margin-top:4px">帶得動：{r}</div><div class="tiny">喜好：{p}</div>',
+  'xm.to.row':'<div class="card" style="margin-top:5px"><div class="row small"><span><b>{g}</b>{i} {s} <span class="tiny muted">{q} 件</span></span>{b}</div><div class="tiny muted">{c}{t}</div></div>',
   'xm.head.t':'🎁 送出{g}的樣品',
   'xm.head.lead':'<div class="small">{g}的客群是<b>{c}</b>。送對人，貨多半會突然被搶光，也有沒人跟的時候；倉裡要先備足。家主帶起的風潮還會沿著他家的據點傳出去。同一個人只帶得起一次，帶過要歇一陣子。每送一次用 1 點行動。</div>',
   'xm.head.wait':'這樣貨才送過不久，{n} 旬後再送。',
@@ -6684,7 +6695,7 @@ const NEWS_TXT={
   "nat.up2":"✨【街談】{g}一夜之間成了全城的話題，大街小巷都在搶！",
   "nat.no":"🍃【街談】打聽{g}的人聊了幾天，又忘了這回事。",
   "xm.rivJoin":"👀【外族貨】替你帶起{g}的那位同業，自己也進了一批來賣。",
-"xm.rushOut":"🏃【外族貨】{g}一擺出來就被搶光，晚來的人還在門口張望。","xm.rushMiss":"😣【外族貨】大家搶著要{g}，倉裡卻沒貨，白白錯過了。",
+"xm.rushOut":"🏃【外族貨】{g}一擺出來就被搶光，晚來的人還在門口張望。","xm.rushOff":"😣【外族貨】大家搶了一陣{g}，你的貨還擱在倉裡，白白錯過了。","xm.rushOff0":"😣【外族貨】大家搶了一陣{g}，你手上卻沒貨，白白錯過了。","xm.rushMiss":"😣【外族貨】大家搶著要{g}，倉裡卻沒貨，白白錯過了。",
   "xab.up2":"🌍【風潮】{g}在{c}流行起來了，大家都在找貨。",
   "xab.up3":"🎉【風潮】{g}轟動{c}！家家戶戶搶著要，千載難逢！",
   "xab.hit1":"🌍 {g}運到{c}很受歡迎，賣了好價錢，那邊還想再要。",
@@ -6950,6 +6961,8 @@ const NEWS_TXT={
   "fwalk.famWho":"夫人",
   "fwalk.famWho.2":"孩子們",
   "fwalk.famWho.3":"側室",
+  "intro.headOut":"🤝【請辭】「{a}」是{f}的家主，忙著打理一族的事，不再當你的介紹人。",
+  "intro.headSend":"🤝【引薦】「{a}」是一族之長，不便替你跑腿，引薦了「{b}」當你的介紹人。",
   "enemy.introQuit":"🤝【請辭】「{a}」與你反目，辭去介紹人。",
   "rival.heir":"🏪【繼承】已故「{old}」的私生子「{name}」繼承家業，接掌商號。",
   "rival.heirF":"🏪【繼承】已故「{old}」的私生女「{name}」繼承家業，接掌商號。",
@@ -7266,7 +7279,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_HIDE：旬報「本旬大事」不重列（另有卡片或來訪視窗）。NEWS_MOVE：旬報優先列出的人事異動。
  *  NEWS_SEA／NEWS_LAND：年終宴上優先由船長／驛使開口的話題。 */
 const NEWS_CAT={
-  firm:["hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","st.quitLetter","jl.out","jl.outQuit","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
+  firm:["hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","st.quitLetter","jl.out","jl.outQuit","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","intro.headOut","intro.headSend"],
   market:["kinai.prod","sg.open.heir","sg.open.famous","sg.open.frame","sg.open.suppress","sg.open.assassin","sg.open.kessho","sg.open.kesshoTop","sg.open.qgm","sg.open.qmty","sg.open.qbig","sg.open.qkyo","kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["fast.start","fast.end","sake.banStart","sake.banEnd","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
@@ -7319,6 +7332,9 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 const CHANGELOG=[
   {date:'2026-12-31',items:[
     '地區官府管港口和管陸路的官員合併：關卡主事、港口主事合成「通商主事」，道路總監、水運總監合成「商路總監」。通商許可找通商主事一位就好，原本能請託的事一樣都沒少。',
+    '大商宅邸與歌姬劇場的人物卡多了「送樣品」：先選人，再挑要送哪一樣外族貨。',
+    '你帶起的風潮，貨要是沒在架上，小報會提醒趕快上架；行情的「外族貨」頁也列出正熱的貨。整波錯過了會說一聲。',
+    '家族的家主不再能當介紹人。舊存檔裡已經請家主當介紹人的會解除，好感照舊，請另找一位。',
     '修正：商隊執照沒有人肯辦，整局只能有一支商隊。現在一階的政務官就能發第一級，之後一級一級往上，商隊能從兩支加到八支。',
     '同一座城的同一個官職只會有一位官員。舊存檔裡重複的，留下跟你交情深的那位，另一位調到別座城，好感和往來照舊。',
     '修正：重新開啟遊戲後，採買日誌和旬報裡的貨名變成一串代號。舊存檔裡已經變掉的也會換回來。',
@@ -8860,12 +8876,12 @@ function advanceTurn(){
 /* ======================= 12_people 人物：介紹人、性向、贈禮、風評、僱員、家族 ======================= */
 /** 取某人在介紹人名單中的資料。 */
 const introOf=cid=>G.intros.find(i=>i.cid===cid);
-/** 可擔任介紹人的 NPC 身分白名單；同行巨賈（rival）刻意排除。 */
+/** 可擔任介紹人的 NPC 身分白名單；同行巨賈（rival）刻意排除；家主也不行（canBeIntro）。 */
 const INTRO_ROLE_WHITELIST=new Set(['guest','broker','smuggler','manager']);
 /** 人物目前是否具備介紹人身分資格。 */
 function canBeIntro(cid){
   const n=npc(cid);
-  return !!(n&&INTRO_ROLE_WHITELIST.has(n.role)&&alive(cid)&&!n.hired&&!(G.emps||[]).some(e=>e.cid===cid));
+  return !!(n&&INTRO_ROLE_WHITELIST.has(n.role)&&alive(cid)&&!n.hired&&!isFamHead(cid)&&!(G.emps||[]).some(e=>e.cid===cid));
 }
 /** 清理舊存檔或失效的介紹人，並修正目前介紹人。 */
 function sanitizeIntros(){
@@ -20129,6 +20145,7 @@ function migrateSave(){
   G.flags=G.flags||{};
   if(G.wh&&!(G.wh.cap>=ODDS.wh.cap))G.wh.cap=ODDS.wh.cap;   // 倉庫一棟的容量加大（第四百八十四節）
   Object.values((G.world&&G.world.npcs)||{}).forEach(n=>{if(n.hiredBy){n.hired=false;delete n.hiredBy}});   // 舊版「另謀高就被同業聘走」的人放回人才池
+  if(G.famCity)introHeadsOut(t=>pushNews(t));       // 家主不能當介紹人（37_newgoods.js〔famhead〕）
   sanitizeIntros();                                 // 介紹人名單：去掉已不能當介紹人的人
   grantBirth();                                     // 出生地的通商許可：舊存檔補一次（21_trade.js）
   officialMigrate();                                // 已刪除的官職換新；本城缺的官署席位由名冊補上
@@ -24611,6 +24628,7 @@ function moveDepart(sysKey,takeIds){
   officialMigrate();if(typeof roninFollow==='function')roninFollow(put);officialsOf(G.cityId).forEach(n=>addKnown(n.cid));   // 傭兵官員跟著調任（第三百九十一節）
   {const r=R(friend);r.lockAff=true;setAff(r,100);r.out=false;r.met=true;r.seen=true;r.bond=Object.assign({},r.bond||{mult:1},{label:UT('mv.bond'),introId:null});addKnown(friend);G.intros=[{cid:friend}];G.introId=friend;logRel(friend,UT('mv.log.arrive'))}
   famHeadsPlace();                                 // 新城有據點的家族，家主搬來；其餘回老家（37_newgoods.js〔famhead〕）
+  introHeadSend(friend,put);                       // 友人是家主：由他引薦當地人當介紹人
   G.cartel={state:'pledged',comp:65,sanction:0,cheated:0,bond:costOf('guildBond'),pot:0,policy:chance(ODDS.guildPolicy.normal)?'normal':'restrict'};   // 友人代墊訂約金（同開局）
   G.mk={};initMarket();shipLockInit();             // 新城：停賣鎖重來，本業奢侈品預設停賣（第二百九十九節）
   G.share=marketShares();
@@ -30259,6 +30277,7 @@ function famHeadTick(put){
     else G.famHead[id]={name:raceName(famRace(id),chance(0.5)?'m':'f'),die:G.year+rint(18,35)};
     put(NEWS('fam.head',{f:famName(id),a:was,b:famHeadName(id)}));
   });
+  introHeadsOut(put);
 }
 
 'use strict';
@@ -30370,6 +30389,8 @@ function xmWind(n,x,crowd,mul,lv,O_){
   x.rush={lv:Math.max(lv||1,o?o.lv||1:0),left,n:left,q:q+oq,price:(q*W.price+oq*(o?o.price||1:0))/(q+oq),c:o&&oq>q?o.c:crowd};
   x.rushQ=x.rush.q/left;x.rushP=x.rush.price;x.cold=0;if(!Q.quiet){x.rushT=G.turn;x.rushBy=null}
 }
+/** 風潮起來、貨卻沒在架上：接在消息後面的提醒（在架上就是空字串）。 */
+const xmShelfTip=n=>xmPeek(n).on?'':UT(loadHave(n)<=0?'nat.buy':xmOn().length>=xmSlots()?'nat.full':'nat.put');
 /* ---------- 每旬 ---------- */
 function xmTick(log){
   if(!G||G.ended)return;xmLuck();const put=t=>{pushNews(t);log.push(t)},O=XO(),sold=[],away=(G.exile||0)>0;
@@ -30391,7 +30412,11 @@ function xmTick(log){
       const st=!!(G.xstall&&G.xstall.n===n),on=x.on&&xmAvail(n,x)>0;if(on||st){x.w-=on&&(st||xmAsk(x)<=0.3)?2:1;if(x.w<=0){xmSeen(x);put(NEWS('xm.seen',{g}))}}
     }
     xmFans(n,x,put);
-    if(x.rush&&!x.on&&!(x.comp>0)&&--x.rush.left<=0)x.rush=null;                // 沒上架：熱潮照樣一旬一旬過去
+    if(x.rush){                                    // 沒上架：熱潮照樣一旬一旬過去；整波都沒擺出來，說一聲錯過了
+      const R_=x.rush,had=loadHave(n)>0;if(x.on)R_.on=1;
+      if(!x.on&&R_.left<=1&&!R_.on&&!away&&(had||!R_.nat))put(NEWS(had?'xm.rushOff':'xm.rushOff0',{g}));
+      if(!x.on&&!(x.comp>0)&&--R_.left<=0)x.rush=null;
+    }
     // 店頭
     let oth=0,p=0;x.last=null;
     const have=x.on&&!away?xmAvail(n,x):0,S=xmStreet(n,x,have),ask=xmAsk(x);p=S.p;
@@ -30506,9 +30531,41 @@ ACT.xmGift=el=>{
     if(!fam)setAff(R(id),Math.min(100,(R(id).aff||0)+2));
   }else if(m===1&&!shop){xmAdd(x,W.one*f);key='per.one'}
   else{xmAdd(x,-W.none);if(fam)G.fam[id]=Math.round((G.fam[id]||0)*XO().head.famCut);key=shop?'per.meh':'per.none'}
-  xmShift(n,x,pushNews);UI.hideInfo();key.startsWith('wind')?sfx.fanfare():key==='per.none'?sfx.bad():sfx.coin();const t=NEWS('xm.'+key,v)+(lv?UT('xm.size.'+lv):'')+seen;pushNews(t);more.forEach(g=>g());toast(t.replace(NEWS_FMT.head,''),4600);
-  famRe();
+  xmShift(n,x,pushNews);UI.hideInfo();key.startsWith('wind')?sfx.fanfare():key==='per.none'?sfx.bad():sfx.coin();const t=NEWS('xm.'+key,v)+(lv?UT('xm.size.'+lv)+xmShelfTip(n):'')+seen;pushNews(t);more.forEach(g=>g());toast(t.replace(NEWS_FMT.head,''),4600);
+  famRe();refreshSheet();
 };
+
+/* ---------- 人物卡上的「送樣品」：先有人，再挑貨（規則與行情頁的送樣品相同） ---------- */
+/** 這個人能不能收樣品：{id 家族代號或人物代號,k 身分,T head／oiran／shop}；不是收樣品的人回 null。 */
+function xmToWho(cid){
+  const n=npc(cid);if(!n)return null;
+  if(isFamHead(cid)){const id=CH(cid).fam;return xmHeads().includes(id)&&!jailed(n)&&!isEnemy(cid)?{id,k:'head',T:'head'}:null}
+  if(n.cityId!==G.cityId||!(n.role==='oiran'||XM_WHO.includes(n.role))||!xmPerOK(n)||!xmMet(cid))return null;
+  return {id:cid,k:n.role,T:n.role==='oiran'?'oiran':'shop'};
+}
+const xmToGoods=()=>loadGoods().filter(n=>xmOK(n));
+function xmToRow(cid){
+  const w=xmToWho(cid);if(!w)return '';
+  const far=w.T==='head'?!xmMeet(w.id):!xmClose(cid,w.k),no=far?UT('xm.to.far.'+w.T):!xmToGoods().length?UT('xm.to.none'):'';
+  return '<div class="row small" style="margin-top:5px;justify-content:flex-start;gap:6px"><button class="pixel-btn btn-sm" data-act="xmTo" data-cid="'+cid+'" '+(no?'disabled':'')+'>'+UT('btn.xmTo')+'</button>'+(no?'<span class="tiny muted">'+no+'</span>':'')+'</div>';
+}
+function xmToSheet(cid){
+  const w=xmToWho(cid);if(!w)return;const {id,k,T}=w,head=T==='head',key=head?xmHeadKey(id):cid,pay=xmPay(T);
+  const row=n=>{
+    const c=COMM_MAP[n],x=xmPeek(n),q=xmNeedQ(n,T),wt=xmWait(x,T),S=xmWho(x,id,key,k);
+    const no=wt>0?UT('xm.head.wait',{n:wt}):xmFree(n)<q?UT('xm.head.few',{q}):G.silver<pay?UT('xm.head.poor'):'';
+    return UT('xm.to.row',{g:esc(c.short),i:infoBtn(n),s:xmStageTag(x)+' <span class="tag">'+NM('race',c.race)+'</span>',q:loadHave(n),c:c.cat+'·'+UT('xm.crowd',{a:xmCrowdTxt(xmCrowd(n))}).replace(/·$/,''),t:(no?'<br>'+no:S.t),
+      b:'<button class="pixel-btn btn-sm btn-gold" data-act="xmGift" data-n="'+esc(n)+'" data-id="'+id+'" '+(no||!S.ok?'disabled':'')+'>'+UT('btn.xmGift')+'</button>'});
+  };
+  UI.showInfo(UT('xm.to.t',{a:esc(nameOf(cid))}),UT('xm.lead.'+T,{q:head?XO().head.q:XO().sample,a:fmt(pay)})
+    +UT('xm.to.who',{r:xmCrowdTxt(xmReach(k,head?xmHeadSex(id):''))+(k==='manager'?UT('xm.reachX'):''),p:head?xmPrefTxt(id):xmPerTxt(cid,k)})+xmToGoods().map(row).join(''));
+}
+ACT.xmTo=el=>{sfx.tap();xmToSheet(el.dataset.cid)};
+/** 大商宅邸與歌姬劇場的人物卡：最下面加一列（鎖住、見不到的人不加）。 */
+{const _p=personBlock;personBlock=function(cid,ctx){
+  const h=_p.apply(this,arguments);if(!G||!G.famCity||(ctx!=='res'&&ctx!=='flower'&&(npc(cid)||{}).role!=='oiran')||h.startsWith('<div class="card locked"'))return h;
+  const s=xmToRow(cid);return s&&h.endsWith('</div>')?h.slice(0,-6)+s+'</div>':h;
+}}
 
 /* ---------- 畫面：行情的「外族貨」頁 ---------- */
 function xmMood(n,x){
@@ -30548,7 +30605,7 @@ function xmHtml(){
   let h=UT('xm.head',{n:on.length,m});
   h+=natCard();
   h+=shelfGroup(on).map(([k,M])=>'<div class="sh-w">'+shelfHead(k,k==='x'?UT('sh.xNote'):'')+M.map(xmCard).join('')+'</div>').join('')||UT('xm.none');
-  if(W.length)h+=UT('xm.wait',{a:shelfList(W,null,n=>{const x=xmPeek(n);return UT('xm.wait.row',{g:esc(COMM_MAP[n].short),i:infoBtn(n),s:xmStageTag(x)+xmTaste(n),q:loadHave(n),b:'<button class="pixel-btn btn-sm btn-gold" data-act="xmPut" data-n="'+esc(n)+'" '+(full?'disabled':'')+'>'+UT('btn.xmPut')+'</button>'})})+(full?UT('xm.full'):'')});
+  if(W.length)h+=UT('xm.wait',{a:shelfList(W,null,n=>{const x=xmPeek(n);return UT('xm.wait.row',{g:esc(COMM_MAP[n].short),i:infoBtn(n),s:xmStageTag(x)+(x.rush?' <span class="tag red">'+UT('xm.rush.'+(x.rush.lv||1))+'</span>':'')+xmTaste(n),q:loadHave(n),b:'<button class="pixel-btn btn-sm btn-gold" data-act="xmPut" data-n="'+esc(n)+'" '+(full?'disabled':'')+'>'+UT('btn.xmPut')+'</button>'})})+(full?UT('xm.full'):'')});
   if(B.length)h+=UT('xm.ban',{a:B.map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)});
   if(past.length)h+=UT('xm.past',{a:past.map(([n,x])=>UT('xm.past.row',{g:esc(COMM_MAP[n].short),s:xmStageTag(x),m:xmMood(n,x)})).join('')});
   return h+'</div>';
@@ -30580,6 +30637,20 @@ function famHeadPlace(id){
   n.role='manager';n.cityId=to;
 }
 const famHeadsPlace=()=>Object.keys(FAM_MAP).forEach(famHeadPlace);
+/** 家主不能當介紹人（2026-12-31）：接任家主的介紹人辭去，好感照舊；舊存檔讀檔時也走這裡。 */
+function introHeadsOut(put){
+  const L=(G.intros||[]).filter(i=>isFamHead(i.cid));if(!L.length)return;
+  G.intros=G.intros.filter(i=>!L.includes(i));if(!introOf(G.introId))G.introId=G.intros[0]?G.intros[0].cid:null;
+  L.forEach(i=>{put(NEWS('intro.headOut',{a:nameOf(i.cid),f:famName(CH(i.cid).fam)}));logRel(i.cid,UT('intro.headOut'));famHeadPlace(CH(i.cid).fam)});
+}
+/** 遷居時替你安排落腳的友人若是家主，改由他引薦一位當地人當介紹人。 */
+function introHeadSend(friend,put){
+  if(!isFamHead(friend))return;
+  G.intros=[];G.introId=null;
+  const L=cityNpcs(G.cityId).filter(n=>canBeIntro(n.cid)&&!jailed(n)&&!isEnemy(n.cid)),n=L.find(x=>x.role==='broker')||L[0];if(!n)return;
+  const r=R(n.cid);r.met=true;r.seen=true;setAff(r,Math.max(r.aff,45));if(!r.bond)r.bond={mult:1,label:UT('duty2.applyStartBoost'),introId:null};
+  addKnown(n.cid);G.intros=[{cid:n.cid}];G.introId=n.cid;logRel(n.cid,UT('intro.headSend',{a:nameOf(friend)}));put(NEWS('intro.headSend',{a:nameOf(friend),b:nameOf(n.cid)}));
+}
 
 /* ═════ [xmtalk] ═════ */
 /* 喜好一條一條知道。狀態 G.xmKn[誰]={y:[合意],n:[不合意],h:[聽說]}，一條寫成「r:種族」或「i:貨類」；家主的鍵是 xmHeadKey（換人就重來），其餘是人物代號。
@@ -30772,7 +30843,7 @@ function natTick(put){
     xmWind(c.n,x,W,O.size[c.lv],0,{full:true});if(!o){x.rush.left=x.rush.n=O.turns[c.lv];x.rushQ=x.rush.q/x.rush.n}x.rush.lv=Math.max(x.rush.lv,c.lv);x.rush.nat=1;if(c.lv>=2)wsImpMark(c.n,x,put);
     xmAdd(x,O.heat[c.lv]*xmFresh(x));if(x.on)xmStart(x);xmShift(c.n,x,put);
     if(c.lv>=2&&!wvLv(G.cityId,c.n))wvSet(G.cityId,c.n,c.lv,0);
-    put(NEWS('nat.up'+c.lv,{g})+(x.on?'':UT(loadHave(c.n)>0?'nat.put':'nat.buy')));
+    put(NEWS('nat.up'+c.lv,{g})+xmShelfTip(c.n));
   });
   // 預告
   const e=T.ev.slice().sort((a,b)=>a.t-b.t)[0];if(!e||e.t>G.turn)return;
@@ -30804,10 +30875,10 @@ ACT.natBuy=el=>{
 };
 /** 這樣貨現在是：tip 有人在打聽、hot 正熱（自然的）。 */
 const natNow=n=>{const x=xmPeek(n);if(x.rush&&x.rush.nat)return 'hot';return G.nat&&G.nat.cur.some(c=>c.n===n)?'tip':''};
-/** 外族貨頁最上面：正在打聽的、正熱的。 */
+/** 外族貨頁最上面：正在打聽的、正熱的（自然吹起、自己帶起、別城傳回來的都列）。 */
 function natCard(){
-  const A=((G.nat||{}).cur||[]).map(c=>[c.n,'tip',c.at-G.turn]).concat(xmAll().filter(([,x])=>x.rush&&x.rush.nat).map(([n,x])=>[n,'hot',x.rush.left]));if(!A.length)return '';
-  return '<div class="notice" style="margin-top:5px">'+A.map(([n,k,t])=>{const c=COMM_MAP[n];return '<div class="small">'+UT('nat.'+k,{g:esc(c.short),i:infoBtn(n),s:shelfTag(c),r:NM('race',c.race),n:Math.max(1,t)})+(xmPeek(n).on?'':'<span class="tiny muted">'+UT(loadHave(n)>0?(k==='tip'?'nat.show':'nat.put'):'nat.buy')+'</span>')+'</div>'}).join('')+'</div>';
+  const A=((G.nat||{}).cur||[]).map(c=>[c.n,'tip',c.at-G.turn]).concat(xmAll().filter(([,x])=>x.rush).map(([n,x])=>[n,'hot',x.rush.left]));if(!A.length)return '';
+  return '<div class="notice" style="margin-top:5px">'+A.map(([n,k,t])=>{const c=COMM_MAP[n];return '<div class="small">'+UT('nat.'+k,{g:esc(c.short),i:infoBtn(n),s:shelfTag(c),r:NM('race',c.race),n:Math.max(1,t)})+(xmPeek(n).on?'':'<span class="tiny'+(k==='hot'&&loadHave(n)>0?' bold':' muted')+'">'+(k==='tip'&&loadHave(n)>0&&xmOn().length<xmSlots()?UT('nat.show'):xmShelfTip(n))+'</span>')+'</div>'}).join('')+'</div>';
 }
 
 'use strict';
@@ -30866,7 +30937,7 @@ function wvSpread(cid,n,lv,only){
 /** 風潮傳回本城：店裡搶購。 */
 function wvHome(n,lv,f,from){
   const x=xmGet(n);xmSeen(x);xmWind(n,x,['noble','lady','man','folk'].find(k=>xmCrowd(n).includes(k))||'folk',1,lv);xmAdd(x,XO().who.head.one*lv);
-  pushNews(NEWS('xab.home',{f:f.name,c:from.name,g:COMM_MAP[n].short})+UT('xm.size.'+lv));
+  pushNews(NEWS('xab.home',{f:f.name,c:from.name,g:COMM_MAP[n].short})+UT('xm.size.'+lv)+xmShelfTip(n));
 }
 /** 照機率抽風潮大小（0＝沒有）。 */
 function abDraw(P,m){const r=rnd();let a=0;for(const lv of [3,2,1]){a+=Math.min(0.6,P[lv]*m);if(r<a)return lv}return 0}
