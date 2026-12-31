@@ -6275,6 +6275,7 @@ const MSG_TXT={
   'favor.affTail':'（好感 -{d}）',
   'favor.heatTail':'（風聲 +{h}）',
   'log.transferOut':'奉官府調令離開本城，調往{c}。',
+  'log.transferSeat':'官府調令：調往{c}，接掌{p}。',
   'log.transferIn':'自{c}調來本城，接掌{p}。',
   'log.moveOut':'離開本城宅邸，遷往{c}。',
   'log.moveIn':'自{c}遷入本城宅邸。',
@@ -6615,6 +6616,8 @@ const NEWS_TXT={
   "officialFall.late":"⚡【政爭】「{nm}」等不到你的壓驚錢，對你大為不滿。",
   "officialFall.3":"⚡【政爭】政敵拿你與「{nm}」的往來大做文章，{nm}受你牽連遭上司申斥，對你頗有怨言。",
   "peopleMove.official":"📜【官員調任】「{out}」調往【{dest}】；「{in}」自【{from}】調來本城，接掌{post}。",
+  "seat.move":"📜【官員調任】「{n}」由{o}調往【{c}】，接掌{p}。",
+  "seat.region":"{r}的地區官府",
   "peopleMove.residence":"🏯【宅邸異動】{kind}「{out}」遷往【{dest}】；「{in}」自【{from}】遷入本城。",
   /* —— officialExtort —— */
   "officialExtort.1":"📜【官場】近日官員多有請託，皆言「些許心意即可」。",
@@ -7305,7 +7308,7 @@ Object.assign(NEWS_TXT,{   /* 工作室（35_late_game.js〔workshop〕） */
   'ws.riot':'🔨【工作室】民變的人潮也砸進工作室，店頭成品被搶走 {n} 件。',
   'ws.riotSafe':'🔨【工作室】民變的人潮湧到工作室門口，所幸店頭沒貨可搶。',
 });
-const NEWS_MOVE=["peopleMove.official","peopleMove.residence","drift.leave"];
+const NEWS_MOVE=["peopleMove.official","seat.move","peopleMove.residence","drift.leave"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
 const NEWS_LAND=["regionHeld.1"];
 const NEWS_CAT_OF={};Object.entries(NEWS_CAT).forEach(([c,L])=>L.forEach(k=>NEWS_CAT_OF[k]=c));
@@ -7316,6 +7319,8 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 const CHANGELOG=[
   {date:'2026-12-31',items:[
     '地區官府管港口和管陸路的官員合併：關卡主事、港口主事合成「通商主事」，道路總監、水運總監合成「商路總監」。通商許可找通商主事一位就好，原本能請託的事一樣都沒少。',
+    '修正：商隊執照沒有人肯辦，整局只能有一支商隊。現在一階的政務官就能發第一級，之後一級一級往上，商隊能從兩支加到八支。',
+    '同一座城的同一個官職只會有一位官員。舊存檔裡重複的，留下跟你交情深的那位，另一位調到別座城，好感和往來照舊。',
     '修正：重新開啟遊戲後，採買日誌和旬報裡的貨名變成一串代號。舊存檔裡已經變掉的也會換回來。',
     '開局的通商許可改成給出生地，也就是母親的家鄉，不再是本地區；本地區的要自己去申請。舊存檔補上出生地的許可，原有的照樣留著。',
     '開局那張家族小單，一定是在你出生地買得到的貨，期限也夠走一趟來回。',
@@ -7603,6 +7608,7 @@ function genWorld(homeId){
     c.sort((a,b)=>(b.native_region===home.region_id)-(a.native_region===home.region_id));
     const out=c.slice(0,n);out.forEach(x=>used.add(x.id));return out;
   };
+  const seats=new Set();                           // 外地城裡已有人坐的官位：一城一職只排一位
   const add=(c,cityId,extra)=>{W.npcs[c.id]=Object.assign({cid:c.id,cityId,role:roleOf(c),pos:null},extra||{})};
   const age0=c=>-c.birth_year;
   // 各家族的家主一定登場：先放好，再抽別人；不當官、不當黑市商人（37_newgoods.js〔famhead〕）
@@ -7629,7 +7635,11 @@ function genWorld(homeId){
     const role=roleOf(c);
     const extra={role};
     if(role==='official'&&ct.id===homeId){const alt=list.filter(x=>x.id!==homeId);ct=alt.length?pick(alt):pick(CITIES.filter(x=>x.id!==homeId))}   // 本城官署一階一人，抽樣到本城的官員改派他城
-    if(role==='official'){const court=pick(CITY_COURTS);const rank=pick([1,1,2,2,2,3,3,4,5,6]);extra.pos={court,rank,posId:posPick(court,rank).id}}   // 其他城市的官員：一～六階都可能出現
+    if(role==='official'){                           // 其他城市的官員：一～六階都可能出現；抽到有人坐的位子就重抽，城裡坐滿了換一座城
+      let s=null;for(let i=0;i<60&&!s;i++){if(i>=40)ct=pick(CITIES.filter(x=>x.id!==homeId));const court=pick(CITY_COURTS),rank=pick([1,1,2,2,2,3,3,4,5,6]),p=posPick(court,rank);if(!seats.has(ct.id+'|'+p.id))s={court,rank,posId:p.id}}
+      if(!s)return;
+      seats.add(ct.id+'|'+s.posId);extra.pos=s;
+    }
     add(c,ct.id,extra);
   });
   // 隨機抽樣落在本城的旅商太多時，多出的人改到同地區別的城
@@ -7661,9 +7671,33 @@ function tourTick(log){
   const t=NEWS('tour.month',{part:(arr?NEWS('tour.arrive',{c:arr}):'')+(arr&&gone?NEWS('tour.sep'):'')+(gone?NEWS('tour.gone',{c:gone}):'')});pushNews(t);log.push(t);
 }
 /** 舊存檔整理：已刪除的官職換成同系統同階的官職；本城缺的三系官署席位（含五、六階）由名冊補上。 */
+/** 這個位子現在坐著誰（except 不算）；沒人回傳 undefined。 */
+const seatHolder=(cityId,posId,except)=>Object.values(G.world.npcs).find(n=>n.cid!==except&&n.role==='official'&&n.cityId===cityId&&n.pos&&n.pos.posId===posId&&alive(n.cid));
+/** 替一位官員找外地的空位（階級不變，先找同地區、這一局有登場的城）並調過去；地區官員改坐城裡的官署。回傳新的城。 */
+function seatMove(n){
+  const reg=(CITY(n.cityId)||{}).region_id,act=new Set(G.activeIds||[]),rank=n.pos.rank,cap=new Set(CITIES.filter(c=>c.id===G.cityId||c.id===n.cityId).map(c=>c.id));
+  const taken=new Set(Object.values(G.world.npcs).filter(x=>x.cid!==n.cid&&x.pos&&alive(x.cid)).map(x=>x.cityId+'|'+x.pos.posId));
+  const courts=n.pos.court==='region'?CITY_COURTS:[n.pos.court];
+  const all=CITIES.filter(c=>!cap.has(c.id)).flatMap(c=>courts.map(court=>({c,court,p:posPick(court,rank)}))).filter(x=>x.p&&!taken.has(x.c.id+'|'+x.p.id));
+  const L=[x=>x.c.region_id===reg&&act.has(x.c.id),x=>x.c.region_id===reg,()=>true].map(f=>all.filter(f)).find(l=>l.length);if(!L)return null;
+  const s=pick(L);n.cityId=s.c.id;n.pos={court:s.court,rank,posId:s.p.id};n.postT=G.turn;return s.c;
+}
+/** 一城一職只留一位（2026-12-31）：留交情深的，一樣就留資歷久的；多出來的調到別座城，好感往來照舊，認識的人才上小報。 */
+function seatDedup(){
+  const M={};Object.values(G.world.npcs).forEach(n=>{if(n.role==='official'&&n.pos&&CITY(n.cityId)&&alive(n.cid)){const k=n.cityId+'|'+n.pos.posId;(M[k]=M[k]||[]).push(n)}});
+  const aff=n=>(G.rel&&G.rel[n.cid]||{}).aff||0;
+  Object.values(M).filter(L=>L.length>1).forEach(L=>{
+    L.sort((a,b)=>!!b.ronin-!!a.ronin||aff(b)-aff(a)||(a.postT||0)-(b.postT||0)).slice(1).forEach(n=>{
+      const from=CITY(n.cityId),old=n.pos.court==='region'?NEWS('seat.region',{r:REG_NAME(from.region_id)}):from.name,to=seatMove(n);
+      if(!to||!(G.known||[]).includes(n.cid))return;
+      logRel(n.cid,MSG('log.transferSeat',{c:to.name,p:posTitle(n)}));pushNews(NEWS('seat.move',{n:nameOf(n.cid),o:old,c:to.name,p:posTitle(n)}));
+    });
+  });
+}
 function officialMigrate(){
-  const M={reg_02:'reg_01',reg_08:'reg_07'};Object.values(G.world.npcs).forEach(n=>{if(n.pos&&M[n.pos.posId])n.pos.posId=M[n.pos.posId]});   // 管港口與管陸路的地區官員合併（2026-12-31）；多出來的那位過世後不再補
+  const M={reg_02:'reg_01',reg_08:'reg_07'};Object.values(G.world.npcs).forEach(n=>{if(n.pos&&M[n.pos.posId])n.pos.posId=M[n.pos.posId]});   // 管港口與管陸路的地區官員合併（2026-12-31）；多出來的那位由 seatDedup 調走
   Object.values(G.world.npcs).forEach(n=>{if(n.pos&&!OFF_POS[n.pos.posId]){const p=posPick(n.pos.court,n.pos.rank);if(p)n.pos.posId=p.id}});
+  seatDedup();
   CITY_COURTS.forEach(court=>[1,2,3,4,5,6].forEach(rank=>{
     if(Object.values(G.world.npcs).some(n=>n.cityId===G.cityId&&n.pos&&n.pos.court===court&&n.pos.rank===rank&&alive(n.cid)))return;
     const p=posPick(court,rank),free=a=>CHARS.filter(c=>!G.world.npcs[c.id]&&c.birth_year<=G.year-a&&c.death_year>G.year+2&&hasRole(c,'official'));
@@ -7676,6 +7710,7 @@ function officialMigrate(){
 /* 官員病逝或離任後，由未入名冊的同名冊人物遞補 */
 /** 官員病逝/離任後，由尚未登場的名冊官員遞補同一職位。 */
 function replaceOfficial(old){
+  if(old.pos&&seatHolder(old.cityId,old.pos.posId,old.cid))return null;   // 位子上還有別人，不再補
   const pool=CHARS.filter(c=>!G.world.npcs[c.id]&&c.birth_year<=G.year-25&&c.death_year>G.year+2&&hasRole(c,'official'));
   if(!pool.length)return null;
   const c=pick(pool);G.world.npcs[c.id]={cid:c.id,cityId:old.cityId,role:'official',pos:Object.assign({},old.pos),postT:G.turn};   // 遞補者從今天起算任期
@@ -8958,7 +8993,7 @@ const BRIBE_RATE=15;
 const FAVORS={
   administration:[
     {k:'licWh',apply:true,lic:'wh',rank:1},
-    {k:'licShip',apply:true,lic:'ship',rank:2},
+    {k:'licShip',apply:true,lic:'ship',rank:1},   // 名額從一級起就變（LIC.ship.caps），所以一階起受理；兩邊對不上會整條辦不成
     {k:'licStaff',apply:true,lic:'staff',rank:2},
     {k:'firebreak',apply:true,rank:5,exactRank:true}
   ],
@@ -17961,7 +17996,7 @@ function favorDone(f,n){
   if(f.k==='firebreak')return !!G.flags.firebreak;
   return false;
 }
-/** 資格的下一級：比目前高、名額真的有變的第一級（船隊執照、馬隊執照、帶刀、雇工名冊的一級與未申請相同，從二級起）；已到頂回 0（第三百二十二節）。 */
+/** 資格的下一級：比目前高、名額真的有變的第一級（帶刀、雇工名冊的一級與未申請相同，從二級起；商隊執照、倉地從一級起。FAVORS 的 rank 要等於第一個有變的等級）；已到頂回 0（第三百二十二節）。 */
 function licNextLv(k){const C=LIC[k].caps,cur=licLv(k),s=JSON.stringify(C[cur]);for(let L=cur+1;L<=LIC_MAX;L++)if(JSON.stringify(C[L])!==s)return L;return 0}
 /** 不越級（第三百二十二節）：資格只能由官階剛好等於下一級的官員核發，高階官員回傳應先找的職稱；交易許可最貴那項要先有第二貴的。可辦時回 null。 */
 function favorSkip(f,n){
@@ -20521,7 +20556,7 @@ function roninSeat(cid,court,rank){
   const n=npc(cid),p=posPick(court,rank);
   const old=Object.values(G.world.npcs).find(x=>x.cid!==cid&&x.cityId===G.cityId&&x.pos&&x.pos.court===court&&x.pos.rank===rank&&alive(x.cid));
   let far='';
-  if(old){const others=CITIES.filter(c=>c.id!==G.cityId);const to=pick(others);old.cityId=to.id;far=to.name;logRel(old.cid,MSG('log.transferOut',{c:to.name}))}
+  if(old){const to=seatMove(old);if(to){far=to.name;logRel(old.cid,MSG('log.transferOut',{c:to.name}))}}
   n.role='official';n.pos={court,rank,posId:p.id};n.ronin=true;n.cityId=G.cityId;n.postT=G.turn;   // 安插、升官都在你住的城（第三百九十一節）
   const r=R(cid);r.lockAff=true;setAff(r,100);
   return {old:old?old.cid:null,far,title:p.title};
@@ -28415,10 +28450,10 @@ function litTick(log){
     const mp=LTO().slanderOff.moveP[clamp(o.pos.rank,1,6)]||0.15;
     if(chance(mp)){
       const nm=nameOf(cid);
-      const other=CITIES.filter(ct=>ct.id!==G.cityId);
-      o.cityId=other.length?pick(other).id:'moved_out';
+      const seat={cid:o.cid,cityId:o.cityId,pos:Object.assign({},o.pos)};
+      if(!seatMove(o))return;                      // 調到外地的空位（10_world.js）
       delete B.off[cid];
-      if(typeof replaceOfficial==='function')replaceOfficial(o);
+      replaceOfficial(seat);                       // 本城的空缺由名冊補上
       const t=NEWS('lit.offMovedN',{o:nm});pushNews(t);if(log)log.push(t);
     }
   });
