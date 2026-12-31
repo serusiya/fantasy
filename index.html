@@ -301,6 +301,8 @@ button,.pill,.mkt-row,.loc,.tag.clk,.ibtn,.hbtn,[data-act],[data-chg],nav#bottom
 .mv-wrap{padding:0 10px 14px}
 .mv-est{border-color:#8cbbd7}
 .pixel-btn.mv-go{display:block;width:100%;margin-top:8px;padding:10px 8px;font-size:16px}
+#top-ic{display:inline-flex;flex:none;margin:-4px 0 -2px}
+#top-ic .ttl-fairy{width:29px;height:26px}
 /* 開局標題：原創小妖精＋碎形文字（09_fractal_title.js） */
 #start h1.ttl{display:flex;align-items:center;justify-content:center;gap:2px;margin:0;letter-spacing:0}
 #start .ttl-fairy{width:62px;height:56px;flex:none;animation:ttlBob 2.4s ease-in-out infinite}
@@ -601,7 +603,7 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 <div id="game-app">
   <header id="top">
     <div class="hrow">
-      <div class="row" style="gap:5px"><span style="font-size:17px;color:#9aceed" data-t="body.title">🏮 奇幻事情</span></div>
+      <div class="row" style="gap:5px"><span id="top-ic"></span><span style="font-size:17px;color:#9aceed" data-t="body.title">奇幻事情</span></div>
       <div class="row" style="gap:4px">
         <button id="b-menu" class="hbtn" data-t="nav.menu">☰</button>
         <span id="d-ap" class="ap" data-act="stressInfo"></span><button id="b-next" class="hbtn go" data-t="nav.next">推進一旬 ▶</button>
@@ -4314,7 +4316,7 @@ const UI_TXT={
   'staff.auditDecide.2':'私吞被查出，追回銀幣 {a}。',
   'staff.audit':'🧾 查帳',
   /* —— 畫面骨架固定文字（body.html 以 data-t／data-tt 套用） —— */
-  'body.title':'🏮 奇幻事情',
+  'body.title':'奇幻事情',
   'body.silver':'銀幣 📈',
   'body.gold':'私房錢',
   'body.fame':'商號知名度',
@@ -7350,7 +7352,8 @@ const CHANGELOG=[
     '家族照種族分頁，一眼看得到有什麼貨、在找什麼。外地的大單另有一頁，按「去找他們」就選好。',
     '帶貨的清單一樣一行，中間的數字按一下裝滿，再按清空。自動排程、日誌、說明平時收起來。',
     '拿掉商路頁的「附樣品給當地家主」。外地的風潮只看你帶去賣的貨有沒有對上，不能靠送樣品促成。已經在路上的樣品與禮金會退還。',
-    '人物評價的星星改成深琥珀色，選中的按鈕上也看得清楚。'
+    '人物評價的星星改成深琥珀色，選中的按鈕上也看得清楚。',
+    '主畫面左上角的燈籠換成開局首頁的小妖精。'
   ]},
   {date:'2026-12-31',items:[
     '地區官府管港口和管陸路的官員合併：關卡主事、港口主事合成「通商主事」，道路總監、水運總監合成「商路總監」。通商許可找通商主事一位就好，原本能請託的事一樣都沒少。',
@@ -31153,6 +31156,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   $('#info-close').addEventListener('click',()=>{if(UI.s.infoLock)return toast(UT('insp.mustChoose'));UI.hideInfo()});
   $('#info-bd').addEventListener('click',e=>{if(e.target.id==='info-bd'){if(UI.s.infoLock)return toast(UT('insp.mustChoose'));UI.hideInfo()}});
   $('#sheet-bd').addEventListener('click',e=>{if(e.target.id==='sheet-bd')UI.closeSheet()});
+  $('#top-ic').innerHTML=fairySvg();     // 左上角的小妖精，跟開局標題同一張圖（09_fractal_title.js），不動
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=UT(e.dataset.t)});document.querySelectorAll('[data-tt]').forEach(e=>{e.title=UT(e.dataset.tt)});     // 固定按鈕文字（04_ui_text.js）
   sceneStart();
   UI.showStart();
