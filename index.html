@@ -699,7 +699,7 @@ const NAMES={
   /* 人物軟肋（chars.json 的 weakness） */
   weak:{gambling:'賭性深重難以自拔',faith:'篤信神明與占卜',courtesan:'迷戀當紅歌姬',children:'溺愛幼子幼女',seafear:'天生怕水怕搭船',pity:'憐憫落魄流民乞丐',henpecked:'懼內且聽信枕邊風',grudge:'心胸狹隘睚眥必報',art:'喜好收受罕見字畫',wine:'好美酒佳釀',vanity:'貪圖聲名愛好虛榮',antique:'癡迷古代珍奇異寶'},
   /* 人物身分（chars.json 的 roles；本局角色 npc.role） */
-  role:{rival:'同業大手',manager:'臨時工頭',official:'官員',smuggler:'黑市商人',guard:'傭兵頭',broker:'牙人',guest:'旅商',oiran:'歌姬',concubine:'側室',branch:'分號東家',literati:'文人',dapan:'黑市頭目'},
+  role:{rival:'同業大手',manager:'臨時工頭',official:'官員',smuggler:'黑市商人',guard:'傭兵頭',broker:'牙人',guest:'旅商',oiran:'歌姬',concubine:'側室',branch:'分號東家',fled:'下落不明',literati:'文人',dapan:'黑市頭目'},
   litStyle:{painter:'街頭畫師',writer:'小說家',poet:'吟遊詩人',tea:'書法家'},
   litMaster:{painter:'宮廷畫師',writer:'小說名家',poet:'吟遊大師',tea:'書法大師'},
   /* 工作室（35_late_game.js〔workshop〕，第四百二十三節）：種類、加工品、名聲、售價檔 */
@@ -1263,7 +1263,7 @@ const ODDS={
   /* —— 人際·員工·家族 —— */
   introBacklash:{name:'引薦性向全不合時反遭嫌棄',p:0.35},
   skim:{name:'員工私吞（每旬；其餘倍率見 27_staff.js〔staffcare〕 的 STAFF）',greed:0.6,betray:0.5,loyal:0.7,cap:0.6},
-  flee:{name:'掌櫃／大掌櫃捲款潛逃',p:0.004},
+  flee:{name:'掌櫃／大掌櫃捲款潛逃：p 本性不好的每旬機率、take 捲走銀幣的幾成；店裡錢太少而跑掉的大掌櫃會還錢：wait 隔幾旬還一次、pay 一次還多少（27_staff.js〔fled〕）',p:0.004,take:0.3,wait:36,pay:1000},
   auditDetect:{name:'查帳查出私吞',base:0.5,commerceDiv:200,max:0.95},
   marry:{name:'說親成功率',base:0.45,perScore:0.2,min:0.15,max:0.95},
   prodigal:{name:'子女淪為敗家子（每年）',p:0.3},
@@ -1291,6 +1291,7 @@ const ODDS={
   confess:{name:'被捕者供出主使',base:0.75,loyalDiv:130,min:0.1,max:0.7},
   /* —— 海陸運（遇險率隨旬數累積，受船長膽力影響）—— */
   crewRisk:{name:'船長／驛使能力換算遇險倍率',base:1.3,perCourage:0.006,commerceDiv:500,min:0.7,max:1.3},
+  caravan:{name:'商隊：speed 每旬走幾公里、feeMin 雜費最少幾枚（空手而回也收）',speed:400,feeMin:10},
   voyageRisk:{name:'委託採買每旬遇險率',sea:0.03,land:0.022,guardLand:0.004,min:0.03,max:0.35,escortMul:0.5},
   voyageKind:{name:'委託採買：夾帶他行貨的機率（第三百五十三節；有沒有本業貨都一樣，不再整船改買他行貨）、夾帶最多用掉委託金與單趟運量的比例；闇域雜貨夾帶違禁品的機率、數量、只夾帶哪幾樣（外海葡萄酒、珈琲豆、黑糖）',cross:0.2,xShare:0.2,xLoad:0.2,carry:0.2,carryMin:3,carryMax:5,carryItems:['wine','glass','cloth']},
   originSupply:{name:'每城、每項貨、每月固定的產地供貨指數；豐歉影響產地價與每旬產量',min:0.60,max:1.40,priceSlope:0.30,priceMin:0.85,priceMax:1.15,priceJitter:0.06,production:{staple:1.15,normal:0.85,luxury:0.35},repeat:{staple:0.8,normal:0.6,luxury:0.4}},
@@ -1883,6 +1884,12 @@ const LINES={
     ask:['東家，這些年託您的福，小的攢下些本事……想請東家准我在【{c}】掛起招牌，替本家多開一條路。','小的跟了東家這麼久，斗膽一提：【{c}】那邊缺一家像樣的店，若東家肯分出招牌，小的必不辱沒招牌。'],
     visit:['東家，分號那邊貨不夠了，想向本家調{g} {q} 單位，週轉過來一定記著。','分號生意剛起步，缺{g}，能否先調 {q} 單位過去？'],
     pay:['東家，分號這一陣子生意不錯，這是孝敬本家的一點心意。','照老規矩，分號的盈餘分一份回本家。']
+  },
+  /* 捲款潛逃的人託人還錢（27_staff.js〔fled〕） */
+  fled:{
+    first:['東家，那時店裡眼看撐不下去，我一時心慌，捲了錢就跑。這一年沒有一夜睡得安穩。先還 {a}，餘下的我慢慢補上。','東家見信如見人。當年是我膽小，怕店倒了自己一無所有。這 {a} 請先收下，人就不敢回去見您了。'],
+    pay:['東家，今年攢下 {a}，託人帶回去。您別找我，欠的錢我一定還。','日子還過得去，這是今年的 {a}。聽說店裡還開著，我心裡好受多了。','又是一年了，東家。{a} 請點收，剩下的明年再送。'],
+    last:['東家，這 {a} 送到，錢就還清了，欠您的情卻還不清。當年不告而別，是我對不起您。從此不再打擾，願店裡生意興隆。']
   },
   /* 傭兵頭（27_staff.js〔ronin〕） */
   ronin:{
@@ -3350,9 +3357,9 @@ const UI_TXT={
   'voy.grp.open':'▾ 收起',
   'voy.grp.shut':'▸ 展開',
   'voy.voyagePanel.15':'<div class="card"><div class="row"><b class="small">💰 進貨錢</b><b id="v-b" style="color:#1a6499">{a}</b></div>',
-  'voy.voyagePanel.16':'{a}<div class="row tiny muted"><span>100</span><span>雜費約 {b}',
+  'voy.voyagePanel.16':'{a}<div class="row tiny muted"><span>100</span><span>雜費約花費的 {b}',
   'voy.voyagePanel.17':'；闇域的商隊偶爾<b>夾帶外海船私貨</b>',
-  'voy.voyagePanel.18':'{a}照你指定的地方跑一趟。買什麼可以<b>指定一樣</b>，也可以<b>交給他看著辦</b>（只買本業貨）。數量與價格看他的商才；每座城、每樣貨每個月有豐有歉，欠收時買得少、貴一點，豐產時便宜一點，以出發那個月為準{b}。貨賣光了就先不去，也不收雜費。路上出事會折損大半的貨。</div>',
+  'voy.voyagePanel.18':'{a}照你指定的地方跑一趟。買什麼可以<b>指定一樣</b>，也可以<b>交給他看著辦</b>（只買本業貨）。數量與價格看他的商才；每座城、每樣貨每個月有豐有歉，欠收時買得少、貴一點，豐產時便宜一點，以出發那個月為準{b}。貨賣光了就先不去，也不收雜費。雜費只照實際花掉的錢收，沒花完的原數退回。路上出事會折損大半的貨。</div>',
   'voy.voyagePanel.19':'<div class="row" style="margin-top:6px"><span class="tiny muted">商才越高，買得越便宜、越多。</span><button class="pixel-btn btn-gold" data-act="vAdd">{a}',
   'voy.voyLogCard':'{a}·{b}「{c}」·進貨錢 {d}</div>{e}',
   'voy.voyLogCard.2':'📒 採買日誌',
@@ -4543,6 +4550,17 @@ const UI_TXT={
   'btn.branchRefuse':'回絕',
   'branch.pay.d':'分號送來 {a}。',
   'rep.branch':'分號送錢',
+  'rep.fled':'舊人還錢',
+  'fled.title':'💰 有人託信還錢',
+  'fled.tag':'託人捎來',
+  'fled.eff':'還回 {a}，還欠 {b}。',
+  'fled.effLast':'還回 {a}，欠款還清了。',
+  'fled.log':'捲走銀幣 {a}，逃往外地，不知去向。',
+  'fled.logPay':'託人還回銀幣 {a}。',
+  'fled.logDone':'託人還回銀幣 {a}，欠款還清了。',
+  'fled.note':'<div class="tiny muted" style="margin-top:2px">捲走銀幣 {a}，不知去向。{b}</div>',
+  'fled.notePaid':'已託人還回 {a}。',
+  'fled.noteDone':'後來託人全數還清。',
   /* —— 〔府〕三階新請託、外地寄信 —— */
   'fav.rconsignSea':'官方商隊捎帶',
   'fav.rconsignSea.d':'官方商隊採購時順便替你帶一批最貴的本業貨：付三分之二的價錢，三旬後送到。只有本地區的官員能辦。',
@@ -7019,6 +7037,9 @@ const NEWS_TXT={
   "branch.open":"🏮【分號】大掌櫃「{n}」離店自立，開設「{b}」。",
   "branch.repay":"🏮【分號】「{b}」送回 {a}，連本帶利奉還本家。",
   "branch.pay":"🏮【分號】「{b}」送來盈餘 {a}。",
+  "fled.pay":"💰【舊人還錢】捲款離開的「{n}」託人送回銀幣 {a}。",
+  "fled.done":"💰【舊人還錢】捲款離開的「{n}」託人送回銀幣 {a}，欠款還清了。",
+  "fled.dead":"💰【舊人】聽說當年捲款離開的「{n}」在外地過世，剩下的錢沒人還了。",
   "branch.closed":"🏮【分號】「{b}」經營不下去，收了招牌。",
   /* —— 〔府〕三階新請託 —— */
   "of.meet":"🤝【牽線】{k}「{e}」在【{c}】替你結識了當地的{role}「{m}」，往後可以書信往來。",
@@ -7353,7 +7374,10 @@ const CHANGELOG=[
     '帶貨的清單一樣一行，中間的數字按一下裝滿，再按清空。自動排程、日誌、說明平時收起來。',
     '拿掉商路頁的「附樣品給當地家主」。外地的風潮只看你帶去賣的貨有沒有對上，不能靠送樣品促成。已經在路上的樣品與禮金會退還。',
     '人物評價的星星改成深琥珀色，選中的按鈕上也看得清楚。',
-    '主畫面左上角的燈籠換成開局首頁的小妖精。'
+    '主畫面左上角的燈籠換成開局首頁的小妖精。',
+    '捲款潛逃的掌櫃、大掌櫃會逃到別的地區，再也找不到人，也不會變成仇人。因為店裡錢太少而跑掉的大掌櫃，滿一年後會每年託人還 1,000，還滿捲走的數目為止。',
+    '商隊跑遠路快了，到外地平均少一旬，最遠的少兩旬。',
+    '商隊的雜費改成只照實際花掉的進貨錢收，退回來的錢不再收；空手而回只收 10 枚銀幣。'
   ]},
   {date:'2026-12-31',items:[
     '地區官府管港口和管陸路的官員合併：關卡主事、港口主事合成「通商主事」，道路總監、水運總監合成「商路總監」。通商許可找通商主事一位就好，原本能請託的事一樣都沒少。',
@@ -8689,11 +8713,10 @@ function cityXY(ct){
 }
 /** 兩城直線距離（公里）。 */
 function distKm(a,b){const p=cityXY(a),q=cityXY(b);return Math.hypot(p[0]-q[0],p[1]-q[1])}
-/* 海運：沿海岸繞行（×1.3）、每旬約 250 公里，另加一旬裝卸候風；冬季東、北方海面再慢一旬。陸路：每旬約 200 公里（×1.2 山路） */
-/** 商隊旬數：ceil(距離×1.3/250)+1，至少 2；冬天往來北境、草原再加 1；每有一頭是內陸加 1。
+/** 商隊旬數（來回）：ceil(距離×1.3/每旬里程 ODDS.caravan.speed)+1，至少 2；冬天往來北境、草原再加 1；每有一頭是內陸加 1。
  *  本店出發的再減：草原獸隊、驛馬優先、整頓驛站各 1 旬；最少 1 旬。 */
 function distTurns(a,b){
-  let d=Math.max(2,Math.ceil(distKm(a,b)*1.3/250)+1);
+  let d=Math.max(2,Math.ceil(distKm(a,b)*1.3/ODDS.caravan.speed)+1);
   if(season()==='winter'&&[a,b].some(x=>x.region_id==='reg_north'||x.region_id==='reg_east'))d++;
   d+=(portCity(a)?0:1)+(portCity(b)?0:1);
   if(G&&(a.id===G.cityId||b.id===G.cityId)){
@@ -8836,6 +8859,7 @@ function advanceTurn(){
   dealerTick(log);
   empTick(log);
   chiefTick(log);
+  fledTick(log);                                  // 捲款潛逃的人還錢（27_staff.js〔fled〕）
   branchTick(log);                                // 分號（27_staff.js〔branch〕）
   staffEventTick(log);                            // 店員偶發事件（27_staff.js〔staffevents〕）
   wifeTick(log);                                  // 夫人的好事與壞事（30_life.js〔wife〕）
@@ -8882,7 +8906,7 @@ function advanceTurn(){
   roleShiftTick();                                // 職業調整：每季補足牙人、旅商、臨時工頭的基本數（28_relations.js〔enlist〕）
   driftTick(log);                                 // 另謀高就：本城沒見過面的人才離城或被同業聘走（28_relations.js〔enlist〕）
   stressTick(log);                                // 壓力：節慶、供貨不穩、失火；依狀態壓低本旬行動點數（30_life.js〔stress〕）
-  if(TURNRP){const ps=Object.values(TURNRP.publicSpend||{}).reduce((a,v)=>a+v,0),ci=G.carryIn||{},cw=ci.windfall||0,cb=ci.branch||0,ck=ci.kake||0;G.carryIn={};TURNRP.windfall=(TURNRP.windfall||0)+cw;TURNRP.branch=cb;TURNRP.kakeDep=ck;TURNRP.net=G.silver-s0-ps+cw+cb+ck;TURNRP.skim=G.lastSkim||0;TURNRP.date=dateStr()}
+  if(TURNRP){const ps=Object.values(TURNRP.publicSpend||{}).reduce((a,v)=>a+v,0),ci=G.carryIn||{},cw=ci.windfall||0,cb=ci.branch||0,cf=ci.fled||0,ck=ci.kake||0;G.carryIn={};TURNRP.windfall=(TURNRP.windfall||0)+cw;TURNRP.branch=cb;TURNRP.fled=cf;TURNRP.kakeDep=ck;TURNRP.net=G.silver-s0-ps+cw+cb+cf+ck;TURNRP.skim=G.lastSkim||0;TURNRP.date=dateStr()}
   G.report=TURNRP;TURNRP=null;
   injuryTick(log);
   G.life.peak=Math.max(G.life.peak,G.silver);
@@ -9265,11 +9289,11 @@ function empTick(log){
     }
     if(e.kakeIn)e.kakeIn=0;
     if(!e.kidId&&(e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
-      const take=Math.round(Math.max(0,G.silver)*0.3);G.silver-=take;rm.push(e);
+      const take=Math.round(Math.max(0,G.silver)*ODDS.flee.take);G.silver-=take;rm.push([e,take]);
       const t=NEWS('empTick.1',{rank:rankName(e.rank),name:e.name,take:fmt(take)});pushNews(t);log.push(t);sfx.bad();
     }
   });
-  if(rm.length){G.emps=G.emps.filter(e=>!rm.includes(e));rm.forEach(e=>{if(e.cid&&npc(e.cid))npc(e.cid).hired=false;if(e.cid)setAff(R(e.cid),0)})}
+  rm.forEach(([e,take])=>{G.emps=G.emps.filter(x=>x!==e);fledGo(e,take)});   // 逃到別的地區、下落不明，不結仇（27_staff.js〔fled〕）
 }
 /** 辭退員工。 */
 function fireEmp(id){
@@ -15112,7 +15136,7 @@ function rollAmbush(){
 
 /** 把一或多旬的報告彙整成 {rev, ship[], costs{}, skim, fame, net, other}。 */
 function mergeReports(reps){
-  const T={xmRev:0,wsRev:0,guildDiv:0,windfall:0,branch:0,honjin:0,kakeDep:0,kakeFin:0,buy:{},voy:[],market:[],goods:[],rev:0,ship:{},cost:{wages:0,guards:0,wh:0,fam:0,interest:0,hold:0},publicSpend:{},skim:0,fame:0,net:0,short:[],squeeze:[]};
+  const T={xmRev:0,wsRev:0,guildDiv:0,windfall:0,branch:0,fled:0,honjin:0,kakeDep:0,kakeFin:0,buy:{},voy:[],market:[],goods:[],rev:0,ship:{},cost:{wages:0,guards:0,wh:0,fam:0,interest:0,hold:0},publicSpend:{},skim:0,fame:0,net:0,short:[],squeeze:[]};
   reps.forEach(r=>{
     if(!r)return;
     (r.voy||[]).forEach(v=>T.voy.push(v));
@@ -15120,7 +15144,7 @@ function mergeReports(reps){
     (r.ship||[]).forEach(x=>{const o=rs[x.n]||(rs[x.n]={q:0,rev:0});o.q+=x.q;o.rev+=x.rev});
     (r.market||[]).forEach(x=>{const m=Object.assign({date},x),s=rs[x.n]||{q:0,rev:0},b=(r.buy&&r.buy[x.n])||{q:0,cost:0};T.market.push(m);T.goods.push(Object.assign({sq:s.q,rev:s.rev,bq:b.q,cost:b.cost},m))});
     Object.keys(rs).concat(Object.keys(r.buy||{})).filter((n,i,a)=>a.indexOf(n)===i&&!(r.market||[]).some(x=>x.n===n)).forEach(n=>{const s=rs[n]||{q:0,rev:0},b=(r.buy&&r.buy[n])||{q:0,cost:0};T.goods.push({date,n,sq:s.q,rev:s.rev,bq:b.q,cost:b.cost})});
-    T.rev+=r.rev||0;T.wsRev+=r.wsRev||0;T.xmRev+=r.xmRev||0;T.guildDiv+=r.guildDiv||0;T.windfall+=r.windfall||0;T.branch+=r.branch||0;T.honjin+=r.honjin||0;T.kakeDep+=r.kakeDep||0;T.kakeFin+=r.kakeFin||0;
+    T.rev+=r.rev||0;T.wsRev+=r.wsRev||0;T.xmRev+=r.xmRev||0;T.guildDiv+=r.guildDiv||0;T.windfall+=r.windfall||0;T.branch+=r.branch||0;T.fled+=r.fled||0;T.honjin+=r.honjin||0;T.kakeDep+=r.kakeDep||0;T.kakeFin+=r.kakeFin||0;
     Object.entries(r.buy||{}).forEach(([k,x])=>{const o=T.buy[k]||(T.buy[k]={q:0,cost:0});o.q+=x.q;o.cost+=x.cost});T.skim+=r.skim||0;T.fame+=r.fame||0;if(r.fameGate)T.fameGate=true;T.net+=r.net||0;
     (r.ship||[]).forEach(x=>{const o=T.ship[x.n]||(T.ship[x.n]={q:0,rev:0});o.q+=x.q;o.rev+=x.rev});
     Object.keys(T.cost).forEach(k=>T.cost[k]+=(r.cost&&r.cost[k])||0);
@@ -15162,11 +15186,11 @@ function showTurnReport(reps,logs,n,kind){
   const exp=costs.reduce((a,x)=>a+x[2],0);
   const voyBack=T.voy.reduce((a,v)=>a+(v.back||0),0);         // 委託採買歸來退回的委託金餘額
   const buyTotal=Object.values(T.buy).reduce((a,x)=>a+x.cost,0);                 // 大盤進貨（推進時下單）
-  const other=T.net-(T.rev-exp-publicSpendTotal-T.skim-buyTotal)-voyBack-T.guildDiv-T.windfall-T.branch-T.honjin-T.kakeDep-T.kakeFin-T.wsRev-T.xmRev;      // 其餘雜項：員工私吞、罰款、事件等
-  const inc=T.rev+T.xmRev+T.wsRev+voyBack+T.guildDiv+T.windfall+T.branch+T.honjin+T.kakeDep+T.kakeFin+Math.max(0,other),outl=exp+publicSpendTotal+buyTotal+T.skim+Math.max(0,-other);
+  const other=T.net-(T.rev-exp-publicSpendTotal-T.skim-buyTotal)-voyBack-T.guildDiv-T.windfall-T.branch-T.fled-T.honjin-T.kakeDep-T.kakeFin-T.wsRev-T.xmRev;      // 其餘雜項：員工私吞、罰款、事件等
+  const inc=T.rev+T.xmRev+T.wsRev+voyBack+T.guildDiv+T.windfall+T.branch+T.fled+T.honjin+T.kakeDep+T.kakeFin+Math.max(0,other),outl=exp+publicSpendTotal+buyTotal+T.skim+Math.max(0,-other);
   const tot=Math.max(1,inc+outl),pi=Math.round(inc/tot*100);
   if(!kind&&G&&!G.ended)recRep(T.net,inc,outl,n);       // 商號紀錄（30_life.js〔record〕）；重開舊旬報同一旬不重記
-  const max=Math.max(1,T.xmRev,T.wsRev,voyBack,T.guildDiv,T.windfall,T.branch,T.honjin,T.kakeDep,T.kakeFin,...costs.map(x=>x[2]),...publicSpend.map(x=>x[1]),T.skim,Math.abs(other));
+  const max=Math.max(1,T.xmRev,T.wsRev,voyBack,T.guildDiv,T.windfall,T.branch,T.fled,T.honjin,T.kakeDep,T.kakeFin,...costs.map(x=>x[2]),...publicSpend.map(x=>x[1]),T.skim,Math.abs(other));
   let h='<div class="rp">';
   h+='<div class="rp-hero '+(T.net>=0?'up':'down')+'"><div class="rp-date">'+(n>1?UT('rep.showTurnReport',{a:n}):kind==='open'?UT('rep.showTurnReport.2'):kind==='recent'?UT('rep.showTurnReport.3'):'')+dateStr()+'</div><div class="rp-net">'+UT('rep.showTurnReport.4',{a:T.net>0?'▲ ':T.net<0?'▼ ':'',b:sgn(T.net),c:fmt(G.silver)});
   h+=raidCard();
@@ -15177,6 +15201,7 @@ function showTurnReport(reps,logs,n,kind){
   if(T.guildDiv>0)h+=repRow('⚖️',UT('rep.showTurnReport.8'),T.guildDiv,max,'in');
   if(T.windfall>0)h+=repRow('💰',UT('rep.showTurnReport.9'),T.windfall,max,'in');
   if(T.branch>0)h+=repRow('🏮',UT('rep.branch'),T.branch,max,'in');
+  if(T.fled>0)h+=repRow('💰',UT('rep.fled'),T.fled,max,'in');
   if(T.honjin>0)h+=repRow('🏯',UT('rep.honjin'),T.honjin,max,'in');
   if(T.wsRev>0)h+=repRow('🏺',UT('rep.ws'),T.wsRev,max,'in');   // 工作室店頭的營業額（35_late_game.js〔workshop〕）
   if(T.kakeDep>0)h+=repRow('📦',UT('rep.kakeDep'),T.kakeDep,max,'in');
@@ -15867,7 +15892,7 @@ function voyCause(s){const w=portCity(homeCity())&&portCity(CITY(s.origId)),r=rn
  * - 玩家指派：運輸方式（船長／驛使）、目的地（產地城市）、委託金；船長不會跑錯地方。
  * - 到了目的地，買什麼由船長視本事決定（只能買該地出產的貨）：
  *   80% 買本業能賣的貨（入倉；當地產好幾樣本業貨時，多半偏重其中一兩樣）；20% 買便宜、但非本業的「跨行貨」（也入倉，須請座客商人代售）。
- *   目的地沒有本業貨時：80% 空手而回（只扣雜費），20% 改買跨行貨。
+ *   目的地沒有本業貨時：80% 空手而回（只扣最少的雜費），20% 改買跨行貨。
  *   闇域雜貨另有「夾帶」：主要採買之外，每趟 20% 機率順帶一項違禁品 3～5 單位（從委託金扣、入密庫；不加風聲，第二百三十六節）。
  * - 數量與價格視船長商才；海難／山賊會損失七成貨。詳情寫進歸航那一旬的旬報「船隻歸航」。 */
 const MODE_ICON={sea:'🐎',land:'🐎'};
@@ -15913,6 +15938,7 @@ const tradeNameSet=()=>new Set(tradeComms().map(c=>c.name));
 const voyNameSet=()=>new Set(mkComms().map(c=>c.name));
 /** 風險：每旬約 3%（海）／2.2%（陸），乘船長膽識與商才的倍數；陸路有保鏢可再降。 */
 const voyRisk=(cap,d,mode)=>{const V_=ODDS.voyageRisk;return clamp(V_.sea*d*crewRiskMult(cap)-V_.guardLand*guardCount(),V_.min,V_.max)};
+/** 雜費率：照來回旬數，乘上實際花掉的進貨錢（2027-01-01 以前照交給他的錢收，退回的也算）。 */
 const voyFee=d=>clamp(0.04+0.01*d,0.06,0.14);
 /* 各產地每月的商隊順位（海陸合併）：只算「在當地買到貨」的商隊，空手回來的不佔順位（第三百七十節）。
  * 順位在歸來結算時才定：以出發年月為準，前面已經有幾支買到貨，這一支就是下一位；買到貨才記上一支。
@@ -16000,8 +16026,8 @@ function resolveVoyage(s,log){
   const prod=(dest?[...new Set(cityProdsBase(dest).concat(s.unl||[]))]:[]).filter(n=>COMM_MAP[n]);   // 外地貨外地轉運以出發旬判定（s.unl）
   const relief=buyout&&!!s.buyRelief,unlSet=new Set(s.unl||[]);                    // 封關陳情：大盤不能買斷，本業貨還有平常的三分之一（第三百七十二節）；外地貨外地轉運貨不受邊境封關影響
   const ownP=prod.filter(n=>own.has(n)&&(!buyout||relief||unlSet.has(n))),othP=prod.filter(n=>!all.has(n)&&crossOK(n));
-  const fee=Math.round(budget*voyFee(Math.max(1,s.eta0||4))*(s.feeMul||1));
-  let spend=Math.floor((budget-fee)*clamp(0.78+0.18*cs/100+(rnd()-0.5)*0.06,0.7,0.98));
+  const feeR=voyFee(Math.max(1,s.eta0||4))*(s.feeMul||1);   // 雜費只照實際花掉的錢收（2027-01-01），先留出全花完時要付的份
+  let spend=Math.floor(budget/(1+feeR)*clamp(0.78+0.18*cs/100+(rnd()-0.5)*0.06,0.7,0.98));
   let carry=null;                                       // 闇域雜貨夾帶：先從委託金留出這筆錢，再做主要採買
   if(!s.kanbune&&G.sysKey==='dark'&&chance(ODDS.voyageKind.carry)){
     const K=ODDS.voyageKind,it=pick(SMUG_ITEMS.filter(i=>K.carryItems.includes(i.k))),unit=it.cost*(1-0.2*cs/100);
@@ -16021,8 +16047,8 @@ function resolveVoyage(s,log){
     kind=xc?'cross':'empty';
     note=mkNote(kind);
   }
-  const E={turn:G.turn,date:dateStr(),capt:s.captName,budget,kind,wreck,robbed,buyout,dest:dest?dest.name:'',mode,lines:[],items:[],fee};   // items：採買日誌表格（貨名、數量、總價、損失）
-  let refund=budget-fee,income=0;
+  const E={turn:G.turn,date:dateStr(),capt:s.captName,budget,kind,wreck,robbed,buyout,dest:dest?dest.name:'',mode,lines:[],items:[],fee:0};   // items：採買日誌表格（貨名、數量、總價、損失）
+  let refund=budget,income=0;
   const L=E.lines,pc=x=>Math.round(x*100)+'%',cause=wreck?(robbed?'raid':voyCause(s)):'',wn=wreck?UT(cause==='raid'?'voy.wnPirate':cause==='slide'?'voy.wn.2':'voy.wn'):'';E.cause=cause;
   L.push(s.out?NEWS('r4.out.head',{dest:E.dest,b:budget?UT('r4.out.headBuy'):''})+note:NEWS('kind.1',{dest:E.dest,note}));
   if(relief&&kind==='own')L.push(NEWS('kind.relief',{region:REG_NAME(s.buyoutRegion),month:buyoutMonth(s.buyoutM,s.buyoutRegion)}));
@@ -16079,6 +16105,7 @@ function resolveVoyage(s,log){
   }
   if(s.stockRes){Object.entries(s.stockRes).forEach(([n,rv])=>{const un=(rv.qty||0)-(boughtMap[n]||0);if(un>0)originStockReturn(s.origId,n,rv.picks,un)})}
   else if(s.rankLate&&took)originTripTake(s.origId,s.supplyY,s.supplyM);   // 預留卻沒買到的退回未過期存貨；舊船隊照舊佔順位
+  const fee=budget>0?Math.min(refund,Math.max(ODDS.caravan.feeMin,Math.round((budget-refund)*feeR))):0;refund-=fee;E.fee=fee;
   refund=wreck&&s.kanbune?0:Math.max(0,refund);G.silver+=refund+income;
   if(kind!=='outOnly')L.push(NEWS('kind.7',{fee:fmt(fee),refund:fmt(refund)}));
   famBuyDone(E);
@@ -17933,6 +17960,8 @@ function faceEventCard(e){
   if(/^branch/.test(e.type)){                     // 分號（27_staff.js〔branch〕）
     const H=branchHead(e),C=H&&branchCard(e);if(!C)return null;if(e.type==='branch')BRANCH_EV=e;
     pt=H.pt;name=H.name;tag=H.tag;line=C.line;effect=C.effect;if(C.buttons)buttons=C.buttons;
+  }else if(e.type==='fledPay'){                     // 捲款潛逃的人託人還錢（27_staff.js〔fled〕）
+    const F=fledL().find(x=>x.id===e.fid);if(!F)return null;pt=F.cid&&CH(F.cid)?portraitHtml(F.cid,56):'';name=F.name;tag=UT('fled.tag');
   }else if(e.empId){
     const b=(G.emps||[]).find(x=>x.id===e.empId);if(!b)return null;
     pt=portraitEmp(b,56);name=b.name;tag=rankName(b.rank);
@@ -20717,7 +20746,8 @@ function homeEventApply(e){
   }else if(e.type==='branchPay'){
     G.silver+=e.amt;G.carryIn=G.carryIn||{};G.carryIn.branch=(G.carryIn.branch||0)+e.amt;sfx.coin();
     pushNews(NEWS('branch.pay',{b:branchName(),a:fmt(e.amt)}));
-  }else if(e.type==='staff'&&G.staffEv)G.staffEv.shown=true;
+  }else if(e.type==='fledPay')fledPaid(e);
+  else if(e.type==='staff'&&G.staffEv)G.staffEv.shown=true;
 }
 /** 跳出一件（lead：開頭那句的文字鍵）。 */
 function showHomeEvent(lead){
@@ -20836,6 +20866,53 @@ ACT.branchRefuse=()=>{
   if(B.refused>=ODDS.branch.refuse){B.closed=true;pushNews(NEWS('branch.closed',{b:branchName()}));msg=MSG('branch.closed',{n:B.name})}
   UI.hideInfo();toast(msg,4600);UI.render();
 };
+
+/* ═════ [fled] ═════ */
+/* ======================= 捲款潛逃之後（2027-01-01） =======================
+ *  - 逃到別的地區的某座城，身分改為「下落不明」（role 'fled'）：不能拜訪、寄信、物色、延攬，也不結仇。你搬到他躲的城，他又逃到別處。
+ *  - 店裡錢太少而心慌跑掉的大掌櫃（e.fleeAt）：滿一年起每年託人送 ODDS.flee.pay 回來，還滿捲走的數目就停；過世也停。回府時的事件，沒輪到就下一旬再送。
+ *  - 本性不好的一去不回。沒有名冊身分的人離開後就消失，欠的錢照還。
+ *  - 狀態 G.fled=[{id,cid,name,take,owe 肯不肯還,paid 已還,next 下次還的旬}]。 */
+const fledL=()=>G.fled||(G.fled=[]);
+/** 藏身的城：本地區以外，這一局啟用的城優先。 */
+function fledCity(avoid){
+  const reg=(CITY(avoid||G.cityId)||{}).region_id,far=CITIES.filter(c=>c.region_id!==reg),act=far.filter(c=>(G.activeIds||[]).includes(c.id));
+  return pick(act.length?act:far).id;
+}
+/** 捲款離開：take＝捲走的銀幣。 */
+function fledGo(e,take){
+  const n=e.cid&&npc(e.cid);
+  if(n){n.hired=false;n.role='fled';n.pos=null;n.cityId=fledCity()}
+  if(e.cid){const r=R(e.cid);delete r.lockAff;setAff(r,0);r.peak=0;r.out=false;delete r.bond;delete r.enemyT;delete r.enemyAff;(r.promises||[]).forEach(p=>{p.done=true});logRel(e.cid,UT('fled.log',{a:fmt(take)}))}
+  fledL().push({id:'fl'+G.turn+'_'+Math.floor(rnd()*1e6),cid:e.cid||null,name:e.name,take,owe:e.fleeAt!==undefined&&take>0,paid:0,next:G.turn+ODDS.flee.wait});
+}
+/** 你要搬去的城剛好有人躲著：他又逃到別的地區。 */
+function fledHide(cityId){Object.values(G.world.npcs).forEach(n=>{if(n.role==='fled'&&n.cityId===cityId)n.cityId=fledCity(cityId)})}
+const fledDue=F=>Math.min(ODDS.flee.pay,F.take-F.paid);
+/** 每旬：到期的排進「回府時」；還沒還完就過世的，小報說一聲。 */
+function fledTick(log){
+  fledL().forEach(F=>{
+    if(!F.owe||F.paid>=F.take)return;
+    if(F.cid&&!alive(F.cid)){F.owe=false;const t=NEWS('fled.dead',{n:F.name});pushNews(t);log.push(t);return}
+    if(G.turn>=F.next)queueHomeEvent({type:'fledPay',fid:F.id});
+  });
+}
+FACE_TITLE.fledPay='fled.title';
+FACE_EXT.fledPay=e=>{
+  const F=fledL().find(x=>x.id===e.fid);if(!F||!F.owe||fledDue(F)<=0)return null;const a=fledDue(F),left=F.take-F.paid-a;
+  return {line:TX(left>0?(F.paid?'fled.pay':'fled.first'):'fled.last',{a:fmt(a)}),effect:UT(left>0?'fled.eff':'fled.effLast',{a:fmt(a),b:fmt(left)})};
+};
+/** 輪到時入帳。 */
+function fledPaid(e){
+  const F=fledL().find(x=>x.id===e.fid);if(!F)return;const a=fledDue(F);F.paid+=a;F.next=G.turn+ODDS.flee.wait;const done=F.paid>=F.take;
+  G.silver+=a;G.carryIn=G.carryIn||{};G.carryIn.fled=(G.carryIn.fled||0)+a;sfx.coin();
+  pushNews(NEWS(done?'fled.done':'fled.pay',{n:F.name,a:fmt(a)}));if(F.cid)logRel(F.cid,UT(done?'fled.logDone':'fled.logPay',{a:fmt(a)}));
+}
+/** 名冊卡：捲走多少、還了多少。 */
+{const _n=noteCard;noteCard=function(x){
+  const h=_n.apply(this,arguments),F=G&&x.n&&x.n.role==='fled'&&fledL().find(f=>f.cid===x.id);if(!F)return h;
+  return h.replace(/<\/div>$/,UT('fled.note',{a:fmt(F.take),b:F.paid?UT(F.paid>=F.take?'fled.noteDone':'fled.notePaid',{a:fmt(F.paid)}):''})+'</div>');
+}}
 
 /* ═════ [reassign] ═════ */
 /* 改派（第三百三十六節）：夥計、掌櫃改當船長或驛使；船長、驛使上岸當夥計或掌櫃。
@@ -21044,7 +21121,7 @@ const isMerchantNpc=n=>!!n&&!n.pos&&MERCHANT_ROLES.includes(n.role);
 function closeFriends(merchant){
   const A=ODDS.favor80.aff;
   return Object.values(G.world.npcs).filter(n=>n.cityId===G.cityId&&alive(n.cid)&&!isEnemy(n.cid)&&G.rel[n.cid]&&G.rel[n.cid].aff>=A&&!G.emps.some(e=>e.cid===n.cid)
-    &&!['concubine','branch'].includes(n.role)&&(!merchant||isMerchantNpc(n))&&!(n.role==='official'&&awayNow(n)));
+    &&!['concubine','branch','fled'].includes(n.role)&&(!merchant||isMerchantNpc(n))&&!(n.role==='official'&&awayNow(n)));
 }
 /** 借出或受傷養息中的船長驛使（不能接委託、走私）。 */
 const empLent=e=>!!e&&((e.lentUntil||0)>G.turn||(e.hurtUntil||0)>G.turn);
@@ -22928,7 +23005,7 @@ ACT.tripCompNo=()=>{const o=TRIP_OFFER;TRIP_OFFER=null;UI.hideInfo();if(!o)retur
   const b=tripBlock(o.k);if(b){toast(UT(b));return}tripStart(o.k,null)};
 /** 溫泉碰到的本城男子：認識不認識、仇人都可能。 */
 function tripBather(skip){
-  const L=cityNpcs(G.cityId).filter(n=>n.cid!==skip&&alive(n.cid)&&!['oiran','concubine','branch'].includes(n.role)&&!n.hired&&!G.emps.some(e=>e.cid===n.cid)
+  const L=cityNpcs(G.cityId).filter(n=>n.cid!==skip&&alive(n.cid)&&!['oiran','concubine','branch','fled'].includes(n.role)&&!n.hired&&!G.emps.some(e=>e.cid===n.cid)
     &&!awayNow(n)&&!jailed(n)&&(CH(n.cid)||{}).gender!=='f'&&!(n.pos&&n.pos.court==='region'));
   return L.length?pick(L).cid:null;
 }
@@ -24747,6 +24824,7 @@ function moveClearCity(){
 }
 /** 新城補人到開局本城規模（只補缺額；名冊尚未登場、在世的人；同地區出身優先）。 */
 function moveTopUp(cityId){
+  fledHide(cityId);                                // 搬到他躲的城，他又逃到別處（27_staff.js〔fled〕）
   const ct=CITY(cityId),age=c=>G.year-c.birth_year,sameReg=n=>CITY(n.cityId)&&CITY(n.cityId).region_id===ct.region_id;
   const stranger=n=>!G.rel[n.cid]&&!G.known.includes(n.cid);
   HOME_ROLES.forEach(([role,n0,lo,hi])=>{
