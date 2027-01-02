@@ -575,6 +575,9 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 .rf-h{display:flex;align-items:center;gap:7px;margin:14px 0 5px}
 .rf-h .no{background:#27407a;color:#fff;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold}
 .rf-h .tiny{margin-left:auto}
+.rf-find{border:2px solid #81949c;border-radius:2px;background:#eef5f8;padding:5px 7px;margin-bottom:7px}
+.rf-find .pill.off:not(.on){opacity:.5}
+.rf-go{float:right;color:#1a6499;font-weight:bold}
 .rf-tabs{display:flex;flex-wrap:wrap;gap:4px}
 .rf-tabs>span{border:2px solid var(--rc,#53717f);background:var(--rt,#eef5f8);padding:4px 8px;font-size:14px;cursor:pointer;border-radius:2px}
 .rf-tabs>span.on{background:var(--rc,#27407a);color:#fff}
@@ -1377,7 +1380,7 @@ h0:30,cap:84,up:[25,60],down:8,floor:26,need:[0.4,1,16],watch:{kin:[6,9],none:18
     lv:[null,{turns:12,p:0.45,q:0.45},{turns:21,p:0.7,q:0.7},{turns:36,p:1,q:1}],cool:[0,9,45,90],plain:{like:0.95,ok:0.88,new:0.82,bad:0.75},loss:[0.1,0.3],even:0.3,gain:[3,12],rest:12,fade:1.5,
     big:{noble:{p:2,q:32},lady:{p:1.8,q:45},man:{p:1.8,q:45},folk:{p:1.5,q:55}},ord:{p:[0,0.06,0.12,0.2],max:[0,1,2,3],all:5,up:0.15,q:0.5},
     spread:{hq:0.7,br:0.25},home:{odds:[0,0.5,0.4,0.1],q:[0,0.7,1.1,2.1],t:[0,0,1,2]}}
-  ,shelf:{name:'換櫃（36_fantasy.js〔shelf〕）：裝修費、幾旬能換一次',fee:3000,cd:36}
+  ,shelf:{name:'換櫃（36_fantasy.js〔shelf〕）：裝修費、幾旬能換一次、大盤收走舊櫃剩貨照進價的幾折',fee:3000,cd:36,back:0.7}
   ,wearTrend:{name:'歌姬帶起的流行：穿戴櫃的貨送歌姬穿出場時，全城需求與出貨放寬的倍數（交情 60 以上用 hi）',mult:1.4,hi:1.7}
   ,startEven:{name:'隨機開局時先平均抽地區、再抽城的行業（其餘行業照城數抽；第二百八十一節）',sys:['human','dwarf','elf','dark','beast']}
   ,help:{name:'去店裡幫忙（33_orders.js〔help〕）：私房錢範圍（依對方在本城同業與旅商裡的身家排位）、旅商與同業的好感增幅、探聽到性向的機率、知名度到多少永久停止（只看知名度，不算私房錢那一階；第四百一十一節）',pay:[20,40],affGuest:[3,5],affRival:[2,4],scout:0.3,stopFame:80}
@@ -3133,7 +3136,7 @@ const UI_TXT={
   'wiki.raw.row':'{a}產·基準銀幣 {b}',
   'shelf.card':'<div class="card" data-act="shelfOpen" style="cursor:pointer"><div class="row"><div><b>🧺 櫃位</b><div class="tiny muted">{a}</div></div><span class="tag gold">換櫃</span></div></div>',
   'shelf.title':'🧺 雜貨店的櫃位',
-  'shelf.lead':'店面只容得下兩個櫃。換櫃要付裝修費 {a}，一年最多換一次。撤下的存貨變成他行貨，只能託旅商代售；有約在身的貨，交完才能撤櫃。',
+  'shelf.lead':'店面只容得下兩個櫃。換櫃要付裝修費 {a}，一年最多換一次。撤下的存貨占著倉庫，可以在行情頁請大盤打七折收走，或帶去外地賣；有約在身的貨，交完才能撤櫃。',
   'shelf.now':'<div class="card good"><b>{n}櫃</b><div class="text-brief">{d}</div><div class="tiny muted" style="margin-top:2px">{g}</div></div>',
   'shelf.other':'<div class="card"><b>{n}櫃</b><div class="text-brief">{d}</div><div class="tiny muted" style="margin-top:2px">{g}</div>{b}</div>',
   'shelf.hNow':'<div class="small bold" style="margin-top:8px">開著的櫃</div>',
@@ -3347,6 +3350,11 @@ const UI_TXT={
   'rf.s1':'去找哪一家','rf.s2':'順便帶去【{c}】賣','rf.s3':'誰去、帶多少錢','rf.risk':'路上風險約 {a}%','rf.book':'看家族 ›',
   'rf.tab.ord':'📜 大單 {n}','rf.own':'本業貨','rf.at':'{c}·{n} 旬','rf.bo':'{c}·邊境封關','rf.has':'有　{g}','rf.want':'在找　{g}','rf.branch':'去得了的是分號，只收貨。',
   'rf.no':'去不了：{a}。沒有通商許可，或就在本城。','rf.noAll':'這一族的地區還沒有通商許可，去不了。',
+  'rf.f':'找貨','rf.f.tip':'點一樣貨，看誰在賣。顏色淡的，眼下還買不到。','rf.f.go':'去這家 ›','rf.f.here':'就在本城',
+  'rf.f.permit':'要先有{r}的通商許可','rf.f.bo':'邊境封關，過了再去','rf.f.way':'商隊到不了','rf.f.feud':'這家跟你結了仇，不賣給你','rf.f.home':'老家就在本城，這樣貨向大盤買',
+  'rf.f.own':'本族的貨，平常在行情頁向大盤買就有。','rf.f.none':'眼下沒有哪一家在賣。',
+  'old.h':'📦 舊櫃剩貨','old.q':'占倉庫 {n} 件','old.d':'撤下的櫃子留下來的。大盤肯照進價打七折收走，也可以派商隊帶去外地賣。','old.no':'撤下的櫃子留下來的。大盤現在不跟你往來，不肯收；可以派商隊帶去外地賣。','old.u':'一件 {a}','btn.oldSell':'收走 {a}','btn.oldAll':'全部收走 {a}',
+  'mk.room':'倉庫只放得下 {m} 件了。','mk.room.x':'倉庫只放得下 {m} 件了，行情以外的貨占著 {n} 件。',
   'rf.home':'·老家','rf.br':'·分號','rf.d':'{n} 旬·','rf.sell':'有貨可買','rf.buy':'只收貨','rf.sbo':'邊境封關','btn.vFamOff':'換一家',
   'rf.mart':'市面上有','rf.cityBuy':'城裡買得到','rf.citySell':'帶去賣','rf.mapShow':'看地圖','rf.mapHide':'收地圖','rf.note':'📖 派商隊的說明',
   'rt.info':'通商許可：{a}·空閒的商隊長 {f}·一趟最多 {q} 件',
@@ -3542,7 +3550,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.7':'⚖️ 雜貨商公會',
   'wiki.WIKI_GUIDE.8':'城裡的雜貨行都是公會的人。公會底下有一份「聯合採購與出貨協議」：大盤只賣貨給參加的人，出貨則要守配額。超量被查到，多賣的貨款沒收、加罰銀，訂約金作廢，大盤也停止供貨，要到例會重新押約；一年內被抓兩次，一整季都買不到貨。配額只有一兩件的冷門貨，多出一件大家睜一隻眼閉一隻眼。遇上節慶，或大火、凶作、颱風、疫病時城裡缺的貨，公會那一旬會放寬出貨。不在協議裡（沒參加，或違約被抓）的人遭同業排擠：同業不肯調貨，牙人、旅商收你的貨也會壓價。城裡人口連月減少、你的生意又做得夠大時，巡察使會到例會督促：見得到他的，可以接下官府的「平價救濟販售」照數補貨；相熟的黑市商人這時也肯替你把配額以外的貨私下放出去，只是被同業看穿就算違約。\n例會在三、六、九、十二月的上旬召開，要親自出席。會上先表態參加或退出協議，再投票決定這期要「維持」還是「減供」，最後競標「謝禮匣」。謝禮匣名義上是行情答謝公會的點心禮，人人都知道盒底那層是給誰的。\n每年三月的例會先改選公會長，本城每家雜貨行都能投票。當上公會長，名望視同四階，但謝禮匣的得標金要分成三份，向三系的六階大人分頭報告，還要評理同業糾紛、安排王室攤派；違約被查到就得下台。',
   'wiki.WIKI_GUIDE.9':'🚢 商路與外地進貨',
-  'wiki.WIKI_GUIDE.10':'派商隊長帶著錢到外地進貨，價錢比行情便宜得多。先挑要找哪一家，再看順便帶什麼去那座城賣，最後決定誰去、帶多少錢。要去的地區得先有通商許可。起點、終點每有一頭在內陸，就多走 1 旬。買什麼可以交給他看著辦，也可以指定一樣，外族的成品與原料都行。去程順便帶貨去賣，來回都有賺頭：對方缺的原料價錢最好，對方喜歡的成品照行情收，沒見過的就打折，每座城一次只收少量。每樣貨只在做它的家族老家買得到；老家在哪，筆記的「家族」頁有寫。本族的貨一時買不到，也能多向大盤進：大盤只管城裡賣多少，不管你買去哪裡賣，家業越大，每旬肯賣你的越多。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。每季各地區會有一個月「邊境封關」，那個月出發的人買不到本業貨；平常要等人回來才知道，也可以向牙人或交情深的外城友人探聽。受不了時可以當面向巡察使訴苦（封關陳情），他會下令那個地區半年內出發的採買不受買斷，還留三分之一給其他商人。路上有海難與盜匪。商路頁頂端的地圖畫著各地商路，出門在外的人會在上面來回。雇工名冊拿到五級可僱商隊掌櫃、六級再僱商隊掌櫃；有了他們，商隊長、商隊長可以排進自動排程，每旬照設定自動出發，不必親自交代。名望四階、身家十萬枚銀幣後會被任命為理事，每季理事會議定下一季的運輸與治安，也是結識外地高官的門路。',
+  'wiki.WIKI_GUIDE.10':'派商隊長帶著錢到外地進貨，價錢比行情便宜得多。先挑要找哪一家，再看順便帶什麼去那座城賣，最後決定誰去、帶多少錢。不知道誰有貨，就從「找貨」點那樣貨。要去的地區得先有通商許可。起點、終點每有一頭在內陸，就多走 1 旬。買什麼可以交給他看著辦，也可以指定一樣，外族的成品與原料都行。去程順便帶貨去賣，來回都有賺頭：對方缺的原料價錢最好，對方喜歡的成品照行情收，沒見過的就打折，每座城一次只收少量。每樣貨只在做它的家族老家買得到；老家在哪，筆記的「家族」頁有寫。本族的貨一時買不到，也能多向大盤進：大盤只管城裡賣多少，不管你買去哪裡賣，家業越大，每旬肯賣你的越多。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。每季各地區會有一個月「邊境封關」，那個月出發的人買不到本業貨；平常要等人回來才知道，也可以向牙人或交情深的外城友人探聽。受不了時可以當面向巡察使訴苦（封關陳情），他會下令那個地區半年內出發的採買不受買斷，還留三分之一給其他商人。路上有海難與盜匪。商路頁頂端的地圖畫著各地商路，出門在外的人會在上面來回。雇工名冊拿到五級可僱商隊掌櫃、六級再僱商隊掌櫃；有了他們，商隊長、商隊長可以排進自動排程，每旬照設定自動出發，不必親自交代。名望四階、身家十萬枚銀幣後會被任命為理事，每季理事會議定下一季的運輸與治安，也是結識外地高官的門路。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
   'wiki.WIKI_GUIDE.12':'官員、同業、名士、歌姬，都要一次次登門結識；沒有介紹人貿然拜訪，常吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物，上門訂貨與逛工作室的客人也越多；名聲響徹全城以後，要靠大事才能更上一層。黑市商人和傭兵不掛招牌，只能在劇場或路上碰見。每季最後一旬，街頭小報會印出本城的商人榜：身家看家底，名望看名聲，同業與旅商一起排，各取前十名；歷期商人榜可在筆記的「紀錄」翻看；先擠進榜內，再往榜首爬。另有一些花邊八卦，真真假假；同業、旅商見了你，也會拿來說上幾句。把他行貨賣給旅商，他轉手賺的錢也會把他往商人榜上推。商隊長到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了可以寫信探聽他那個地區下一次的邊境封關，也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
@@ -5961,7 +5969,8 @@ const MSG_TXT={
   'raw.no':'買不了：銀幣、倉位或本旬的份量不夠。',
   'nat.short':'銀幣不夠。',
   'nat.bought':'買下{g} {q} 件。',
-  'shelf.done':'{b}櫃開張了！{a}櫃的存貨退到他行貨裡，慢慢託旅商代售吧。',
+  'shelf.done':'{b}櫃開張了！{a}櫃剩下的貨還在倉庫裡，可以在行情頁請大盤收走。',
+  'old.ok':'大盤收走了 {q} 件，付你 {a}。',
   'shelf.no.cd':'店面才剛整修過，再過 {n} 旬才能換櫃。',
   'shelf.no.fee':'銀幣不夠付裝修費 {a}。',
   'shelf.no.pact':'「{g}」還有約在身，交完才能撤掉這一櫃。',
@@ -7388,7 +7397,11 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 /* 開局畫面的更新紀錄：新的在最上面，白話寫，不寫程式名與公式；同一天併入同一筆。 */
 const CHANGELOG=[
   {date:'2027-01-02',items:[
-    '辭退店員分成三種：查出私吞的，追回銀幣後走人，不會記恨；沒有私吞的，付遣散費就好聚好散，日後還能再請回來；不付的一定成仇，其他店員也會寒心。'
+    '辭退店員分成三種：查出私吞的，追回銀幣後走人，不會記恨；沒有私吞的，付遣散費就好聚好散，日後還能再請回來；不付的一定成仇，其他店員也會寒心。',
+    '商路頁多了「找貨」：先點櫃子，再點一樣貨，就寫出哪一家在賣、在哪座城、大約多少錢，點下去直接選好；還買不到的會寫原因，例如要先有哪一區的通商許可。',
+    '換櫃以後，商路頁會回到家族名單，並打開新櫃的找貨，不再停在原來那一家。名單的貨名前面也加上櫃子的圖示。',
+    '換櫃撤下的貨，在行情頁列成「舊櫃剩貨」，可以請大盤照進價打七折收走，把倉庫空出來。倉庫放不下時，進貨那裡會寫明。',
+    '修正：換成珍玩櫃以後，珍品被自動停賣，按「照配額」永遠不進貨。現在跟開局一樣平常就賣，舊存檔也會解開一次。'
   ]},
   {date:'2027-01-01',items:[
     '貨名前多了種族徽記，按鈕也上了顏色：人類王冠酒紅、矮人鐵鎚石灰、精靈葉子綠、闇域彎月紫、獸人獸掌橘褐。原料照舊是麥色。',
@@ -14009,6 +14022,7 @@ function renderMarket(){
   let h='<div class="pixel-box" style="padding:8px">';
   h+='<div class="row" style="border-bottom:1px solid #9aaeb6;padding-bottom:5px"><div><b>'+UT('mk.title',{p:guildPolicyName()})+'</b><div class="tiny muted">'+UT('mk.lead')+(cartelPolicy()==='normal'?UT(guildMember()?'mk.leadNormal':'mk.leadNormalNone',{r:UT('diff.ratio.'+diffNow())}):UT('mk.leadRestrict'))+UT('mk.leadTail')+'</div></div><span class="tag gold">'+UT('mk.seasonTag',{s:seasonName(season())})+'</span></div>';
   h+=planCard();                                   // 本旬買賣總表放在最上方：頁面說明之下、貨物選項之上
+  h+=oldStockCard();                               // 舊櫃剩貨（36_fantasy.js〔shelf〕）
   h+='<div style="margin-top:6px">'+shelfGroup(own,x=>x.name).map(([k,M])=>'<div class="sh-p sh-'+k+'"><div class="tiny bold" style="margin-bottom:3px">'+shelfName(k)+'</div>'+M.map(x=>'<span class="pill '+(x.name===name?'on':'')+'" data-act="focus" data-n="'+esc(x.name)+'">'+(tradeOK(x.name)?'':'🔒')+esc(shortCut(x,7))+(sakeBanned(x.name)?UT('sake.banChip'):shipLocked(x.name)?UT('mk.lock.chip'):'')+'</span>').join('')+'</div>').join('')+'</div>';
   h+='<div class="card" style="background:#f4fcff;margin-top:4px"><div class="row"><div><b style="font-size:16px;color:#1a6499">'+esc(c.short)+'</b>'+infoBtn(name)+' '+shelfTag(c)+' <span class="tag">'+NM('kind',c.kind)+'</span>'+(c.flam?'<span class="tag red">'+UT('mk.flam')+'</span>':'')+'</div><div style="text-align:right" class="small">'+UT('mk.base',{p:fmt1(c.base)})+'</div></div>';
   h+=(m.quoteFloor?'<div class="tiny up" style="text-align:center">'+UT('mk.floorNote')+'</div>':'');
@@ -14059,6 +14073,12 @@ function shipBoostNote(c){
   if(shipBoost(c)<=1||shipLocked(c.name)||sakeBanned(c.name)||!tradeOK(c.name))return '';
   return '<div class="tiny" style="margin:2px 0;color:#8a4a12;font-weight:bold">'+UT('mk.boost.'+(festMult(c)>1?'fest':'dis')+(guildMember()?'':'Free'))+'</div>';
 }
+/** 進貨被倉位卡住時的一句話（大盤肯賣、錢也夠，就是放不下）。 */
+function roomNote(name){
+  const wh=Math.max(0,invCap()-invUsed()-pendingQty()+shipPlanTotals().q-mkComms().reduce((a,c)=>a+(c.name===name?0:buyRaw(c.name)),0));
+  if(wh>=buyLeft(name)||maxBuy(name,true)<wh)return '';
+  const x=Math.floor(xinvQty());return UT(x>0?'mk.room.x':'mk.room',{m:wh,n:x});
+}
 /** 【本旬買賣】單項貨的出貨與進貨：頂端顯示協議配額，下面是兩個滑桿。 */
 function tradeCard(name){
   const c=COMM_MAP[name],m=G.mk[name],have=kakeFree(name),ship=UI.s.ship,bq=buyPlanOf(name),bmax=maxBuy(name,true),quota=shipQuotaOf(name),buy=unitBuyCost(name),q=quoteSale(name,ship),idx=riotLevelLive();
@@ -14071,7 +14091,7 @@ function tradeCard(name){
   h+='<div class="tiny">'+UT('mk.trade.after',{p:'<b id="q-price">'+UT('mk.liang',{a:fmt1(q.price)})+'</b>',r:'<b id="q-rev" style="color:#b3261e">'+UT('mk.liang',{a:fmt(q.revenue)})+'</b>'})+'</div></div>';
   h+='<div style="border-top:1px dashed #9aaeb6;padding-top:4px;margin-top:4px"><div class="row"><b class="small">'+UT('mk.trade.buy')+'</b><b id="b-q" style="color:#1a6499">'+UT('mk.units',{n:bq})+'</b></div>';
   h+=stepRow('<input id="slider-buy" type="range" min="0" max="'+Math.max(1,bmax)+'" value="'+bq+'" step="1" '+(bmax<1?'disabled':'')+'>','slider-buy',bmax<1||bq<=0,bmax<1||bq>=bmax);
-  h+='<div class="tiny">'+UT('mk.trade.unit',{p:fmt1(buy),c:'<b id="b-cost">'+UT('mk.liang',{a:fmt(Math.round(buy*bq))})+'</b>'})+'</div></div>';
+  h+='<div class="tiny">'+UT('mk.trade.unit',{p:fmt1(buy),c:'<b id="b-cost">'+UT('mk.liang',{a:fmt(Math.round(buy*bq))})+'</b>'})+'</div><div class="tiny" id="b-room" style="color:#8a4a12;font-weight:bold">'+roomNote(name)+'</div></div>';
   h+=priceChart(name);                             // 這項貨的收市價折線圖（原本集中在頁面下方的行情表）
   h+='<div class="tiny muted" style="margin-top:6px">'+UT('mk.trade.demand',{d:m.D})+(m.ev>1.15?'<span class="up">'+UT('mk.trend.up')+'</span>':m.ev<0.9?'<span class="down">'+UT('mk.trend.down')+'</span>':UT('mk.trend.flat'))+(festActive()?' <span class="up">'+UT(festHot(c)?'mk.fest.hot':'mk.fest.all')+'</span>':'')+(daimyoMult(c)>1?' <span class="up">'+UT('mk.daimyo')+'</span>':'')+(sumoMult(c)>1?' <span class="up">'+UT('mk.sumo')+'</span>':'')+(fastMult(c)>1?' <span class="up">'+UT('mk.fast')+'</span>':'')+(wifeMult(c)>1?' <span class="up">'+UT('mk.wifeFans')+'</span>':'')+(c.luxury&&m.lux&&m.lux.ph==='dry'?' <span class="down">'+UT('mk.lux.dry')+'</span>':c.luxury&&m.lux&&m.lux.ph==='burst'?' <span class="up">'+UT('mk.lux.burst')+'</span>':'')+'</div>';
   {const hn=tempHelpNote();if(hn)h+='<div class="tiny" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#27407a">'+hn+'</div>'}   // 臨時工頭臨時打工（21_trade.js〔duties〕）
@@ -14104,6 +14124,7 @@ function refreshTrade(){
   const bq=buyPlanOf(name);if(sb){sb.value=bq;rangeFill(sb)}
   $('#q-q').textContent=UT('mk.units',{n:ship});$('#q-price').textContent=UT('mk.liang',{a:fmt1(q.price)});$('#q-rev').textContent=UT('mk.liang',{a:fmt(q.revenue)});
   $('#b-q').textContent=UT('mk.units',{n:bq});$('#b-cost').textContent=UT('mk.liang',{a:fmt(Math.round(unitBuyCost(name)*bq))});
+  {const rn=$('#b-room'),t=roomNote(name);if(rn&&rn.innerHTML!==t)rn.innerHTML=t}
   const oc=$('#order-card');if(oc)oc.outerHTML=planCard();
   {const lk=$('#q-lock'),t=shipLockHtml(name,ship);if(lk&&lk.innerHTML!==t)lk.innerHTML=t}   // 拉到 0 時出現停賣鈕
   {const rb=$('#riot-bar');if(rb)rb.innerHTML=riotBarHtml(riotLevelLive());riotKeys().forEach(k=>{const e=$('#si-'+k);if(e){const si=stapleIndexLive(k);e.textContent=Math.round(si*100)+'%';e.className=si>ODDS.riot.idx*0.85?'up':''}})}   // 民變指數跟著出貨拉霸即時變（第三百一十五節）
@@ -14237,7 +14258,7 @@ const infoBtn=n=>'<span class="ibtn" data-act="commInfo" data-n="'+esc(n)+'">'+U
 /** 停賣鎖（第二百九十九節）：鎖住的貨每旬預設出貨 0；只有出貨量是 0 時才能上鎖。G.shipLock={貨:true}。 */
 const shipLocked=name=>!!(G&&G.shipLock&&G.shipLock[name]);
 /** 開局（含遷居後的新城）：本業奢侈品預設停賣。 */
-function shipLockInit(){G.shipLock={};G.luxFree=1}   // 本族珍品平常就賣，不預設停賣
+function shipLockInit(){G.shipLock={};G.luxFree=1;G.luxFree2=1}   // 本族珍品平常就賣，不預設停賣
 ACT.shipLock=()=>{const n=UI.s.focus;if(!n)return;G.shipLock=G.shipLock||{};
   if(shipLocked(n)){delete G.shipLock[n];G.plan=G.plan||{};delete G.plan[n];toast(MSG('shipLock.off',{n:COMM_MAP[n].short}))}
   else{if(planOf(n)>0){toast(MSG('shipLock.need'));return}G.shipLock[n]=true;G.plan=G.plan||{};G.plan[n]=0;toast(MSG('shipLock.on',{n:COMM_MAP[n].short}))}
@@ -16379,15 +16400,36 @@ function rtSync(dl){
   return !!(R_.fam&&R_.dest);
 }
 /** 開新局、讀檔：回到上次找的那一家。 */
-const rtReset=()=>Object.assign(UI.s.route,{fam:G.rtFam||null,dest:null,want:null,load:null,tab:null,shopOpen:false,mapOpen:undefined});
+const rtReset=()=>Object.assign(UI.s.route,{fam:G.rtFam||null,dest:null,want:null,load:null,tab:null,shopOpen:false,mapOpen:undefined,find:null});
 /** 外地已接下的大單。 */
 const famOrdOut=()=>famOrders().filter(o=>o.kind==='b'&&o.taken&&!famAtHome(o.f)&&famOrdLeft(o)>0);
 /** 第一步的名單：照種族分頁，有外地大單時多一頁。 */
+/** 找貨：挑一櫃、挑一樣，寫出誰在賣、去不去得了。R_.find={k 櫃,n 貨}。 */
+function rfSellers(n,dl){
+  const full=destList('sea',true),out=[];
+  CITIES.filter(ct=>ct.id!==G.cityId&&cityProds(ct).includes(n)).forEach(ct=>{const x=dl.find(y=>y.ct.id===ct.id),f=full.find(y=>y.ct.id===ct.id);out.push({f:famSeller(ct,n),ct,x,d:f?f.d:distTurns(homeCity(),ct),no:x?(x.blocked?'bo':null):f?'permit':'way'})});
+  Object.keys(FAM_MAP).filter(id=>G.famCity[id]&&FAM_MAP[id].supply.some(s=>s.g===n)).forEach(id=>{const c=CITY(G.famCity[id][0]);if(!c||out.some(o=>o.f===id))return;if(famFeudOn(id))out.push({f:id,ct:c,no:'feud',d:99});else if(c.id===G.cityId)out.push({f:id,ct:c,no:'home',d:0})});
+  return out.sort((a,b)=>!!a.no-!!b.no||a.d-b.d);
+}
+function rfFindHtml(dl){
+  const F=UI.s.route.find||{},k=shelfOn(F.k)?F.k:null;
+  let h='<div class="rf-find"><div><b class="tiny">'+UT('rf.f')+'</b> '+G.shelves.map(s=>'<span class="pill '+(s===k?'on':'')+'" data-act="rfFind" data-k="'+s+'">'+shelfName(s)+'</span>').join('')+'</div>';
+  if(!k)return h+'</div>';
+  const open=new Set(dl.filter(x=>!x.blocked).flatMap(x=>cityProds(x.ct))),L=COMM.filter(c=>c.sys!=='raw'&&c.shelf===k),rk=c=>(c.sys===G.sysKey?0:10)+RACE_KEYS.indexOf(c.sys);
+  h+='<div class="sh-p sh-'+k+'">'+L.sort((a,b)=>open.has(b.name)-open.has(a.name)||rk(a)-rk(b)||a.base-b.base).map(c=>'<span class="pill '+(F.n===c.name?'on':'')+(open.has(c.name)?'':' off')+'" data-act="rfFind" data-k="'+k+'" data-n="'+esc(c.name)+'">'+esc(c.short)+'</span>').join('')+'</div>';
+  const c=F.n&&COMM_MAP[F.n];if(!c||c.shelf!==k)return h+'<div class="tiny muted">'+UT('rf.f.tip')+'</div></div>';
+  const S=rfSellers(F.n,dl);
+  h+=S.map(o=>'<div class="rf-row rc-'+(o.f?famRace(o.f):c.sys)+(o.no?' off':'')+'" '+(o.no?'data-act="none"':'data-act="rfTo" data-id="'+(o.f||'')+'" data-c="'+o.ct.id+'" data-n="'+esc(F.n)+'"')+'><div class="row"><b>'+(o.f?esc(famName(o.f)):UT('fam.mart'))+'</b><span class="tiny muted">'+(o.no==='home'?UT('rf.f.here'):o.no==='feud'?esc(o.ct.name):UT('rf.at',{c:esc(o.ct.name),n:o.d}))+'</span></div><div class="tiny">'+(o.no?UT('rf.f.'+o.no,{r:esc(REG_NAME(o.ct.region_id))}):UT('rf.cost',{a:fmt1(rfCost(o.ct,F.n))})+voyStockTag(o.ct,F.n)+'<span class="rf-go">'+UT('rf.f.go')+'</span>')+'</div></div>').join('');
+  if(c.sys===G.sysKey)h+='<div class="tiny muted" style="margin-top:4px">'+UT('rf.f.own')+'</div>';else if(!S.length)h+='<div class="tiny muted">'+UT('rf.f.none')+'</div>';
+  return h+'</div>';
+}
+ACT.rfFind=el=>{const R_=UI.s.route,F=R_.find||{},k=el.dataset.k,n=el.dataset.n||null;R_.find=n?{k,n:F.n===n?null:n}:F.k===k?null:{k,n:null};sfx.tap();renderRoutes()};
+ACT.rfTo=el=>{const n=el.dataset.n;rfPick(el.dataset.id||null,el.dataset.c);UI.s.route.want=n;renderRoutes();rfTop()};
 function rfListHtml(dl){
   const R_=UI.s.route,O=famOrdOut(),can=new Set(Object.keys(FAM_MAP).filter(id=>famSites(id,dl).length).map(famRace)),def=can.has(homeRace())?homeRace():RACE_KEYS.find(r=>can.has(r))||homeRace();   // 開局只有出生地的許可：先開去得了的那一族
   let tab=R_.tab||def;if(tab==='ord'&&!O.length)tab=def;
-  const own=voyNameSet(),g=L=>L.map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP);
-  let h=rfStep(1,UT('rf.s1'),'<span class="clk" data-act="famGo">'+UT('rf.book')+'</span>')+'<div class="rf-tabs">'+(O.length?'<span class="'+(tab==='ord'?'on':'')+'" data-act="rfTab" data-k="ord">'+UT('rf.tab.ord',{n:O.length})+'</span>':'')
+  const own=voyNameSet(),g=L=>L.map(n=>(COMM_MAP[n].sys==='raw'?'':SHELF_ICO[COMM_MAP[n].shelf])+esc(COMM_MAP[n].short)).join(NAMES_SEP);
+  let h=rfStep(1,UT('rf.s1'),'<span class="clk" data-act="famGo">'+UT('rf.book')+'</span>')+rfFindHtml(dl)+'<div class="rf-tabs">'+(O.length?'<span class="'+(tab==='ord'?'on':'')+'" data-act="rfTab" data-k="ord">'+UT('rf.tab.ord',{n:O.length})+'</span>':'')
     +RACE_KEYS.map(r=>'<span class="rc-'+r+(tab===r?' on':'')+(can.has(r)?'':' off')+'" data-act="rfTab" data-k="'+r+'">'+NM('race',r)+'</span>').join('')+'</div>';
   if(tab==='ord')return h+'<div class="card">'+O.map(famOrdHtml).join('')+'</div>';
   const F=Object.keys(FAM_MAP).filter(id=>famRace(id)===tab),A=F.map(id=>({id,s:famSites(id,dl)})).filter(x=>x.s.length).map(x=>{const s=x.s.find(y=>!y.blocked)||x.s[0];return Object.assign(x,{x:s,P:famSells(x.id,s.ct),o:famOrders().some(o=>o.f===x.id&&o.kind==='b'&&famOrdLeft(o)>0)})});
@@ -20340,7 +20382,8 @@ function migrateSave(){
   abGiftBack();                                     // 外地送樣品已拿掉：在路上的退還（38_abroad.js）
   wvMigrate();                                      // 風潮改記在城上（38_abroad.js）
   if(!G.shipLock)G.shipLock={};
-  if(!G.luxFree){Object.keys(G.shipLock).forEach(n=>{if(COMM_MAP[n]&&COMM_MAP[n].luxury)delete G.shipLock[n]});G.luxFree=1}   // 珍品改成平常就賣：舊存檔的預設停賣解掉一次
+  if(!G.luxFree){Object.keys(G.shipLock).forEach(n=>{if(COMM_MAP[n]&&COMM_MAP[n].luxury)delete G.shipLock[n]});G.luxFree=1}
+  if(!G.luxFree2){Object.keys(G.shipLock).forEach(n=>{if(COMM_MAP[n]&&COMM_MAP[n].luxury&&ownC(COMM_MAP[n]))delete G.shipLock[n]});G.luxFree2=1}   // 換櫃時被自動停賣的珍品：舊存檔也解掉一次   // 珍品改成平常就賣：舊存檔的預設停賣解掉一次
   Object.values(G.xm||{}).forEach(M=>Object.values(M).forEach(x=>{if(x.pct===undefined)x.pct=ODDS.xm.pct.def;delete x.p}));                     // 停賣鎖（第二百九十九節）：舊存檔不預設鎖
   if(G.guide===undefined)G.guide=null;              // 開業指引：舊存檔不帶（第二百八十三節）
   if(!G.diff)G.diff='hard';                          // 難度（第二百八十二節）：舊存檔照原本的九成，算困難
@@ -30100,12 +30143,28 @@ function shelfSwap(from,to){
   G.shelves=G.shelves.map(k=>k===from?to:k);G.shelfT=G.turn;
   const keep=new Set(riotKeys());
   old.forEach(c=>{if(!keep.has(c.name))delete G.mk[c.name]});
-  shelfGoods(to).forEach(c=>{const n=c.name;if(!G.mk[n])goyoMkInit(n);const q=(G.xinv&&G.xinv[n])||0;if(q>0){delete G.xinv[n];stockAdd(n,q,false)}if(c.luxury){G.shipLock=G.shipLock||{};G.shipLock[n]=true}});
+  shelfGoods(to).forEach(c=>{const n=c.name;if(!G.mk[n])goyoMkInit(n);const q=(G.xinv&&G.xinv[n])||0;if(q>0){delete G.xinv[n];stockAdd(n,q,false)}});   // 珍品跟開局一樣平常就賣，不預設停賣
   if(G.luxTrend&&!ownC(COMM_MAP[G.luxTrend.name]))G.luxTrend=null;
   G.rvLot=null;UI.s.focus=null;G.share=marketShares();
+  G.rtFam=null;rtReset();UI.s.route.find={k:to,n:null};   // 商路頁回到家族名單，打開新櫃的找貨
   pushNews(NEWS('shelf.swap',{f:G.firm,a:NM('shelf',from),b:NM('shelf',to)}));
   return null;
 }
+/* ---------- 舊櫃剩貨：本族、沒開著的櫃，放在 G.xinv；大盤照進價打折收走 ---------- */
+const oldStock=()=>Object.keys(G.xinv||{}).filter(n=>{const c=COMM_MAP[n];return c&&c.sys===G.sysKey&&!ownC(c)&&Math.floor(G.xinv[n])>0});
+const oldPrice=n=>COMM_MAP[n].base*ODDS.rivalShip.buyMult*ODDS.shelf.back;
+const oldSum=L=>Math.round(L.reduce((a,n)=>a+Math.floor(G.xinv[n])*oldPrice(n),0));
+function oldStockCard(){
+  const L=oldStock();if(!L.length)return '';const ok=dapanSells();
+  return '<div class="card" id="old-card"><div class="row"><b class="small">'+UT('old.h')+'</b><span class="tiny muted">'+UT('old.q',{n:L.reduce((a,n)=>a+Math.floor(G.xinv[n]),0)})+'</span></div><div class="tiny muted">'+UT(ok?'old.d':'old.no')+'</div>'
+    +L.map(n=>'<div class="row small" style="margin-top:4px"><span>'+SHELF_ICO[COMM_MAP[n].shelf]+' '+esc(COMM_MAP[n].short)+' × '+Math.floor(G.xinv[n])+' <span class="tiny muted">'+UT('old.u',{a:fmt1(oldPrice(n))})+'</span></span><button class="pixel-btn btn-sm" data-act="oldSell" data-n="'+esc(n)+'" '+(ok?'':'disabled')+'>'+UT('btn.oldSell',{a:fmt(oldSum([n]))})+'</button></div>').join('')
+    +(L.length>1?'<div style="text-align:right;margin-top:6px"><button class="pixel-btn btn-sm btn-gold" data-act="oldSell" data-n="" '+(ok?'':'disabled')+'>'+UT('btn.oldAll',{a:fmt(oldSum(L))})+'</button></div>':'')+'</div>';
+}
+ACT.oldSell=el=>{
+  const n=el.dataset.n,L=oldStock().filter(x=>!n||x===n);if(!L.length||!dapanSells())return;
+  const a=oldSum(L),q=L.reduce((s,x)=>s+Math.floor(G.xinv[x]),0);L.forEach(x=>delete G.xinv[x]);G.silver+=a;
+  sfx.coin();toast(MSG('old.ok',{q,a:fmt(a)}));save();UI.render();
+};
 SHEETS.shelf=function(){
   const line=k=>({n:NM('shelf',k),d:UT('shelf.d.'+k),g:esc(shelfGoodsTxt(G.sysKey,k))});
   let h='<div class="notice tiny">'+UT('shelf.lead',{a:fmt(ODDS.shelf.fee)})+'</div>'+UT('shelf.hNow')+G.shelves.map(k=>UT('shelf.now',line(k))).join('')+UT('shelf.hOther');
