@@ -1113,6 +1113,7 @@ const COSTS={
   selfIntro:{name:'毛遂自薦備禮',cur:'silver',amt:20},
   selfIntroRefused:{name:'登門被擋車馬費',cur:'silver',amt:8},
   visitRefused:{name:'拜訪被拒車馬費（上限）',cur:'silver',amt:5},
+  severance:{name:'遣散費',cur:'silver',amt:1,per:'照薪水與年資，見 ODDS.fire'},
   introFee:{name:'請引薦禮金',cur:'silver',amt:20,per:'目標官階'},
   scout:{name:'探聽性向',cur:'silver',amt:25,per:'目標官階'},
   befriend:{name:'宴會',cur:'silver',amt:60},
@@ -1269,6 +1270,7 @@ const ODDS={
   /* —— 人際·員工·家族 —— */
   introBacklash:{name:'引薦性向全不合時反遭嫌棄',p:0.35},
   skim:{name:'員工私吞（每旬；其餘倍率見 27_staff.js〔staffcare〕 的 STAFF）',greed:0.6,betray:0.5,loyal:0.7,cap:0.6},
+  fire:{name:'辭退（12_people.js fireEmp）：遣散費 base 幾旬薪水起、perYear 每滿一年多幾旬、cap 最多幾旬；others 不付時其他店員扣的好感',base:6,perYear:3,cap:24,others:5},
   flee:{name:'掌櫃／大掌櫃捲款潛逃：p 本性不好的每旬機率、take 捲走銀幣的幾成；店裡錢太少而跑掉的大掌櫃會還錢：wait 隔幾旬還一次、pay 一次還多少（27_staff.js〔fled〕）',p:0.004,take:0.3,wait:36,pay:1000},
   auditDetect:{name:'查帳查出私吞',base:0.5,commerceDiv:200,max:0.95},
   marry:{name:'說親成功率',base:0.45,perScore:0.2,min:0.15,max:0.95},
@@ -2350,7 +2352,16 @@ const UI_TXT={
   'sc.allowGreedy':'「{n}」：{l} {g}',
   'ci.cap':'運量',
   'ci.capVal':'商隊一趟 {s} 件',
-  'btn.fireConfirm':'⚠ 確認辭退',
+  'btn.firePaid':'付遣散費 {c}',
+  'btn.fireNone':'不付，請他走',
+  'fire.title':'辭退「{n}」',
+  'fire.ask':'{k}，{t}。帳上沒有查出什麼不對，要怎麼請他走？',
+  'fire.caught':'已經查出他私吞約 {a}。追回能追的，請他走人，他自知理虧，不會有怨言。',
+  'fire.paidD':'好聚好散，交情不變，日後還能再請回來。',
+  'fire.poor':'銀幣不夠付遣散費。',
+  'fire.warnFoe':'他會記恨，成為你的仇人。',
+  'fire.warnFam':'他是{f}的人，那一家也會跟你翻臉。',
+  'fire.warnCold':'其他店員看在眼裡，會覺得你刻薄。',
   'btn.fireDock':'辭退',
   'btn.go':'前往大商宅邸 ▶',
   'btn.hire':'聘為{r}',
@@ -6103,8 +6114,6 @@ const MSG_TXT={
   /* —— needIntro —— */
   'needIntro.1':'找人要靠介紹人——先到「大商宅邸」結識一位肯為你引薦的人。',
   /* —— fire —— */
-  'fire.1':'再按一次「辭退」確認。',
-  'fire.2':'已辭退。',
   /* —— marryGo —— */
   'marryGo.1':'請先選擇結親對象',
   'marryGo.2':'說親需請介紹人當媒人。',
@@ -6340,9 +6349,15 @@ const MSG_TXT={
   'log.moveIn':'自{c}遷入本城宅邸。',
   'log.late':'逾期未兌現：{t}，交情 -10。',
   'log.paid':'依約進獻銀幣 {a}，官員稍感滿意。',
-  'log.fired':'被你辭退，好感 -{d}。',
+  'log.fired':'被你辭退，沒拿到遣散費，記恨在心。',
+  'log.firedPaid':'領了遣散費，好聚好散。',
+  'log.firedCaught':'私吞被查出，離開了店裡。',
+  'log.firedQuiet':'被你辭退，一句話也沒說就走了。',
   'fire.enemy':'「{n}」記恨在心，成了你的仇人。',
-  'fire.aff':'「{n}」好感 -{d}。',
+  'fire.paid':'「{n}」領了遣散費，向你行了一禮，好聚好散。',
+  'fire.quiet':'「{n}」神色不定，一句話也沒說，收拾東西就走了。',
+  'fire.gone':'「{n}」收拾東西，離開了店裡。',
+  'fire.cold':'其他店員看在眼裡，心裡發涼。',
   'recruit.whyAff':'與你交情尚淺',
   'recruit.whyTaste':'志趣又對不上',
   'recruit.why':'{w}，',
@@ -7372,6 +7387,9 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 'use strict';
 /* 開局畫面的更新紀錄：新的在最上面，白話寫，不寫程式名與公式；同一天併入同一筆。 */
 const CHANGELOG=[
+  {date:'2027-01-02',items:[
+    '辭退店員分成三種：查出私吞的，追回銀幣後走人，不會記恨；沒有私吞的，付遣散費就好聚好散，日後還能再請回來；不付的一定成仇，其他店員也會寒心。'
+  ]},
   {date:'2027-01-01',items:[
     '貨名前多了種族徽記，按鈕也上了顏色：人類王冠酒紅、矮人鐵鎚石灰、精靈葉子綠、闇域彎月紫、獸人獸掌橘褐。原料照舊是麥色。',
     '外族貨、本族原料、去程帶貨與送樣品的清單，一樣貨一個框，按鈕跟貨名在同一框裡。',
@@ -9304,13 +9322,20 @@ function empTick(log){
   });
   rm.forEach(([e,take])=>{G.emps=G.emps.filter(x=>x!==e);fledGo(e,take)});   // 逃到別的地區、下落不明，不結仇（27_staff.js〔fled〕）
 }
-/** 辭退員工。 */
-function fireEmp(id){
+/** 遣散費：ODDS.fire.base 旬薪水起，每滿一年多 perYear 旬，最多 cap 旬。 */
+const fireFee=e=>Math.max(1,Math.round((e.wage||0)*Math.min(ODDS.fire.cap,ODDS.fire.base+ODDS.fire.perYear*Math.floor((G.turn-e.since)/36))));
+/** 辭退員工（2027-01-02 細分）：how＝'caught' 查出私吞、'paid' 付了遣散費（費用由呼叫端先付）、其餘是不付。
+ *  查出私吞與付遣散費：不扣好感、不結仇。不付：其他店員寒心，名冊人物一定結仇；其實有私吞只是還沒查出來的，心虛走人，不結仇。 */
+function fireEmp(id,how){
   const e=G.emps.find(x=>x.id===id);if(!e)return '';
   G.emps=G.emps.filter(x=>x!==e);if(e.cid&&npc(e.cid))npc(e.cid).hired=false;
-  if(!e.cid)return '';
-  syncPeaks();const r=R(e.cid);setAff(r,Math.max(0,r.aff-FIRE_AFF));logRel(e.cid,MSG('log.fired',{d:FIRE_AFF}));
-  return isEnemy(e.cid)?MSG('fire.enemy',{n:nameOf(e.cid)}):MSG('fire.aff',{n:nameOf(e.cid),d:FIRE_AFF});
+  if(how==='caught'||how==='paid'){if(e.cid)logRel(e.cid,MSG(how==='paid'?'log.firedPaid':'log.firedCaught'));return how==='paid'?MSG('fire.paid',{n:e.name}):''}
+  if(e.skim>0){if(e.cid)logRel(e.cid,MSG('log.firedQuiet'));return MSG('fire.quiet',{n:e.name})}
+  G.emps.forEach(x=>{x.aff=Math.max(0,empAff(x)-ODDS.fire.others)});const cold=G.emps.length?MSG('fire.cold'):'';
+  if(!e.cid)return MSG('fire.gone',{n:e.name})+cold;
+  syncPeaks();const r=R(e.cid);if(r.lockAff)return MSG('fire.gone',{n:e.name})+cold;
+  setAff(r,Math.max(0,r.aff-FIRE_AFF));r.peak=Math.max(r.peak||0,r.aff+ENEMY_GAP);syncPeaks();logRel(e.cid,MSG('log.fired'));   // 不看原本交情，一定成仇
+  return MSG('fire.enemy',{n:nameOf(e.cid)})+cold;
 }
 /** 某職位是否還有名額（名額由許可決定，見 24_visit.js〔permits〕 的 slotCap）。 */
 function slotFree(rank){return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}
@@ -14893,9 +14918,20 @@ ACT.apprentice=()=>{
 ACT.promote=el=>{const r=promoteEmp(el.dataset.id);toast(r.msg);UI.render()};
 /** 辭退。 */
 ACT.fire=el=>{
-  const id=el.dataset.id;
-  if(UI.s.fireArm!==id){UI.s.fireArm=id;toast(MSG('fire.1'));el.textContent=UT('btn.fireConfirm');clearTimeout(UI.s.fireT);UI.s.fireT=setTimeout(()=>{UI.s.fireArm=null;if(el.isConnected)el.textContent=UT('btn.fire')},4000);return}
-  UI.s.fireArm=null;const fx=fireEmp(id);toast(MSG('fire.2')+fx);UI.render();
+  const id=el.dataset.id,e=G.emps.find(x=>x.id===id);if(!e||e.kidId)return;
+  const B=(act,k,cls,t,off)=>'<button class="pixel-btn '+cls+'" data-act="'+act+'" data-id="'+id+'" data-k="'+k+'"'+(off?' disabled':'')+'>'+t+'</button>';
+  if(e.caught){UI.showInfo(UT('fire.title',{n:esc(e.name)}),'<div class="notice">'+UT('fire.caught',{a:fmt(e.caught)})+'</div><div class="row" style="justify-content:center;margin-top:8px">'+B('auditDo','dismiss','btn-red',UT('btn.audit_dismiss'))+'</div>');return}
+  const fee=fireFee(e),ok=G.silver>=fee,c=e.cid&&CH(e.cid),lock=e.cid&&R(e.cid).lockAff,f=c&&c.fam&&FAM_MAP[c.fam]&&famKin(c.fam)!=='kin'?FAM_MAP[c.fam].name:'';
+  const warn=(e.cid&&!lock?UT('fire.warnFoe')+(f?UT('fire.warnFam',{f:esc(f)}):''):'')+(G.emps.length>1?UT('fire.warnCold'):'');
+  UI.showInfo(UT('fire.title',{n:esc(e.name)}),'<div class="notice">'+UT('fire.ask',{k:rankName(e.rank),t:staffTenure(e)})+'</div>'
+    +'<div class="card" style="margin-top:8px"><div>'+B('fireDo','paid','btn-green',UT('btn.firePaid',{c:coinHtml('silver',fee)}),!ok)+'</div><div class="small" style="margin-top:4px">'+UT(ok?'fire.paidD':'fire.poor')+'</div></div>'
+    +'<div class="card" style="margin-top:8px"><div>'+B('fireDo','none','btn-red',UT('btn.fireNone'))+'</div>'+(warn?'<div class="small" style="margin-top:4px">'+warn+'</div>':'')+'</div>');
+};
+/** 辭退卡上的選擇：付遣散費或不付。 */
+ACT.fireDo=el=>{
+  const e=G.emps.find(x=>x.id===el.dataset.id),paid=el.dataset.k==='paid';if(!e||e.kidId||e.caught)return;
+  if(paid){const fee=fireFee(e);if(!affordAmt('severance',fee)){toast(UT('fire.poor'));return}spendAmt('severance',fee);sfx.coin()}
+  const m=fireEmp(e.id,paid?'paid':'none');UI.hideInfo();toast(m,5200);UI.render();refreshSheet();
 };
 /** 請介紹人物色人才。 */
 ACT.recruit=()=>{
@@ -15387,7 +15423,7 @@ ACT.encNo=()=>{if(ENC)encFinish()};
 const ENEMY_GAP=40;
 /** 仇人自然淡忘的旬數。 */
 const ENEMY_FADE=36;
-/** 辭退員工扣的好感。 */
+/** 不付遣散費辭退時扣的好感。 */
 const FIRE_AFF=40;
 /** 每位仇人增加的機率：遇襲、失火、盜賊。 */
 const ENEMY_AMBUSH=ODDS.ambush.perEnemy,ENEMY_FIRE=ODDS.enemyFire.p,ENEMY_THIEF=ODDS.enemyThief.p;
@@ -17217,7 +17253,7 @@ function dockCrewHtml(){
   return block('captain','🐎',UT('loyal.dockCrewHtml'),UT('loyal.dockCrewHtml.2'),UT('loyal.dockCrewHtml.3'));
 }
 {const _wh=SHEETS.warehouse;SHEETS.warehouse=()=>{const r=_wh();r.html+=dockCrewHtml();return r}}
-ACT.fireDock=el=>{ACT.fire(el);if(!G.emps.some(x=>x.id===el.dataset.id))refreshSheet()};
+ACT.fireDock=el=>ACT.fire(el);
 
 /* ---------- 船長走私資格 ---------- */
 /** 空閒且好感滿格的船長。 */
@@ -20445,7 +20481,7 @@ function auditDecide(id,k){
   const s=statsOfEmp(e),back=Math.round((e.skim||0)*0.8),name=e.name,t=G.turn;
   const deter=()=>{G.emps.forEach(x=>{if(x!==e)x.aff=Math.max(0,empAff(x)-STAFF.othersAff)});G.deterUntil=t+STAFF.deterTurns;G.deterBy=e.id};
   e.caught=0;e.flag=0;e.record=true;
-  if(k==='dismiss'){G.silver+=back;e.skim=0;deter();const fx=fireEmp(id);return MSG('audit.dismiss',{name,back:fmt(back)})+(fx?' '+fx:'')}
+  if(k==='dismiss'){G.silver+=back;e.skim=0;deter();const fx=fireEmp(id,'caught');return MSG('audit.dismiss',{name,back:fmt(back)})+(fx?' '+fx:'')}
   if(k==='forgive'){
     e.skim=0;e.aff=Math.min(100,empAff(e)+STAFF.forgiveAff);
     let note='';if(s.betrayal_risk>=STAFF.trait){e.boldUntil=t+STAFF.year;note=MSG('audit.bold',{name})}else if(s.integrity_loyalty>=STAFF.trait){e.calmUntil=t+STAFF.year;note=MSG('audit.grateful',{name})}
@@ -29476,11 +29512,11 @@ function jailTick(log){
     }
   });
 }
-/* 辭退關押中的人：心寒，當場再擲一次供出 */
-{const _f=fireEmp;fireEmp=function(id){
+/* 辭退關押中的人：心寒，當場再擲一次供出（付了遣散費就不擲） */
+{const _f=fireEmp;fireEmp=function(id,how){
   const e=(G.emps||[]).find(x=>x.id===id),jl=!!(e&&e.jail&&e.jailUntil>G.turn&&!e.jail.conf),O=JL();
   const r=_f.apply(this,arguments);
-  if(jl&&chance(Math.min(O.fireCap,confessP(statsOfEmp(e).integrity_loyalty)*O.fireMul))){pushNews(NEWS('jl.fireConfess',{k:rankName(e.rank),n:e.name}));doRaid('testimony',[])}
+  if(jl&&how!=='paid'&&chance(Math.min(O.fireCap,confessP(statsOfEmp(e).integrity_loyalty)*O.fireMul))){pushNews(NEWS('jl.fireConfess',{k:rankName(e.rank),n:e.name}));doRaid('testimony',[])}
   return r;
 }}
 /* 受過恩：私吞減半、不會被挖角 */
